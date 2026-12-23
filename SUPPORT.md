@@ -1,14 +1,13 @@
 # Impactful Tom Support
 
-Use the GitHub issue tracker for installation questions, defects, documentation corrections, and bounded capability reports when that tracker is available:
+Use the [Impactful Tom GitHub issue tracker](https://github.com/Stunspot/impactful-tom/issues) for installation questions, defects, documentation corrections, and bounded capability reports when that tracker is available.
 
-https://github.com/Stunspot/impactful-tom/issues
-
-If the issue tracker is unavailable, use the contact route at https://collaborative-dynamics.com instead of treating an inaccessible form as submitted. Before reporting an issue, check [Troubleshooting and recovery](docs/troubleshooting.md). Include:
+If the issue tracker is unavailable, use the contact route at [Collaborative Dynamics](https://collaborative-dynamics.com) instead of treating an inaccessible form as submitted. Before reporting an issue, check [Troubleshooting and recovery](https://stunspot.github.io/impactful-tom/troubleshooting/). Include:
 
 - Impactful Tom version;
 - host and host version;
-- installation route and exact command;
+- Python version (if the report involves `scripts/kpi_engine.py`);
+- installation route and exact command or path;
 - what you expected;
 - what you observed; and
 - the smallest sanitized example that reproduces the problem.

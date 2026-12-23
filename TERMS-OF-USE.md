@@ -26,7 +26,7 @@ Users must independently review outputs before acting. Impactful Tom must not be
 
 ## 4. Data and AI hosts
 
-The Impactful Tom package itself provides no hosted service, account, telemetry, connector, or automatic network transmission. The AI host, model provider, repository host, operating system, and other tools selected by the user may process or retain supplied information under their own terms and privacy policies.
+The Impactful Tom package itself provides no hosted service, account, telemetry, connector, or automatic network transmission; its bundled `scripts/kpi_engine.py` calculator performs deterministic local standard-library math with zero network I/O. The AI host, model provider, repository host, operating system, and other tools selected by the user may process or retain supplied information under their own terms and privacy policies.
 
 Do not provide credentials, unnecessary personal information, confidential company data, or other sensitive material without evaluating the chosen host and access boundary. See [DATA-AND-PRIVACY.md](DATA-AND-PRIVACY.md).
 
@@ -42,10 +42,10 @@ To the extent permitted by applicable law, Collaborative Dynamics and contributo
 
 ## 7. Third-party platforms
 
-Use through GitHub, OpenAI, Codex, Claude Code, or another host is also subject to that platform's terms, policies, availability, and technical limitations. Collaborative Dynamics does not control those third-party services.
+Use through GitHub, OpenAI, Codex, Claude Code, Antigravity, Gemini CLI, ChatGPT Projects, Claude Projects, or another host is also subject to that platform's terms, policies, availability, and technical limitations. Collaborative Dynamics does not control those third-party services.
 
 ## 8. Changes and contact
 
 Future releases may update these terms, documentation, supported surfaces, or product boundaries. The terms included with a particular downloaded release apply to that release unless applicable law requires otherwise.
 
-For support, security, or licensing questions, use the public repository issue or security-reporting routes or visit https://collaborative-dynamics.com.
+For support, security, or licensing questions, use the [public repository issue tracker](https://github.com/Stunspot/impactful-tom/issues), [private security reporting](https://github.com/Stunspot/impactful-tom/security/advisories/new), or [Collaborative Dynamics](https://collaborative-dynamics.com).

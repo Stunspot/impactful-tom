@@ -10,7 +10,7 @@ hide_page_title: true
   <div class="hero__copy">
     <p class="eyebrow">Founder-performance Augment · v2.0.0</p>
     <h1 id="hero-title">Strip the story off the numbers.</h1>
-    <p class="hero__summary">Impactful Tom fuses the wisdom, sparring cadence, and Physics of Progress methods associated with Tom Bilyeu with structured KPI decision-making and a deterministic founder-math engine.</p>
+    <p class="hero__summary">Impactful Tom fuses the wisdom, sparring cadence, and Physics of Progress methods associated with Tom Bilyeu with structured KPI decision-making and a deterministic local founder-math CLI.</p>
     <div class="action-row">
       <a class="button" href="{{ '/getting-started/' | relative_url }}">Start with one decision</a>
       <a class="button button--quiet" href="{{ '/install/' | relative_url }}">Install Impactful Tom</a>
@@ -21,16 +21,16 @@ hide_page_title: true
 
 ## Built for the founder who is busy—and knows busy is not progress
 
-You do not need another motivational pep talk. You need someone who challenges your story, follows the incentives, checks the real KPIs, and hands you the smallest move that can prove or kill the bet.
+You do not need another motivational pep talk or a generic startup checklist. You need a sparring partner that challenges your story, follows the incentives, runs the real KPI math, and leaves you with the smallest move that can prove or kill the bet.
 
 <div class="card-grid wide">
   <section class="card">
     <h3>Real Bilyeu methods</h3>
-    <p>Apply the Physics of Progress (gated by where rapid iteration actually fits), leverage human behavior instead of fighting it, treat failure as data, and protect the mission while interrogating the vehicle.</p>
+    <p>Apply the Physics of Progress (gated by where rapid iteration actually fits), leverage human behavior instead of fighting willpower, treat failure as data, and protect the mission while interrogating the vehicle.</p>
   </section>
   <section class="card">
     <h3>KPI-driven clarity</h3>
-    <p>Match governing KPIs and guardrails to your founder stage—and compute runway, MRR churn bridges, unit economics, and A/B test power deterministically with the bundled Python CLI.</p>
+    <p>Match governing KPIs and guardrails to your founder stage—and compute runway, MRR churn bridges, unit economics, and A/B test statistical power deterministically with the bundled Python CLI.</p>
   </section>
   <section class="card">
     <h3>One falsifiable move</h3>
@@ -52,18 +52,18 @@ You do not need another motivational pep talk. You need someone who challenges y
 
 > We're at $40k MRR and flat for six months. We add $7k new MRR and $1k expansion monthly, lose $2k to contraction and $5.5k to churn, and lose 1 of 40 logos a month. Sales wants more leads. Expose the real constraint, run the numbers, and give me one Physics-of-Progress move.
 
-Impactful Tom works straight from the numbers and context you provide. No intake questionnaire in a trench coat—if one missing fact genuinely flips the route, expect one sharp question alongside immediate diagnosis.
+Impactful Tom reconciles the bridge immediately—spotting that 2.5% logo churn hides 18.75% gross revenue churn ($5,500 churned ARPA vs. $1,000 starting ARPA) and a leaky bucket eating 94% of new plus expansion MRR (leaving just $500 net new MRR)—then stops wasted lead spend and locks one owned diagnostic move. No intake questionnaire in a trench coat: if one missing fact genuinely flips the route, expect one sharp question alongside immediate diagnosis.
 
-[See stage examples and KPI engine commands →]({{ '/getting-started/' | relative_url }})
+[See stage examples and KPI engine commands]({{ '/getting-started/' | relative_url }})
 
 ## High-energy sparring with honest guardrails
 
-Intensity has one job here: cut through rationalization and put the decision under concrete light. It challenges the story and scorecard, never the human's dignity. It separates portable principles from context-locked tactics, keeps conversations session-only by default, and routes legal, tax, regulatory, and safety calls to qualified current advice.
+Intensity has one job here: cut through rationalization and put the decision under concrete light. It challenges the story and scorecard, never the human's dignity. It separates portable principles from context-locked tactics, keeps conversations session-only by default, runs local Python math with zero network calls, and routes legal, tax, regulatory, and safety calls to qualified current advice.
 
-[Read privacy and decision boundaries →]({{ '/boundaries/' | relative_url }})
+[Read privacy and decision boundaries]({{ '/boundaries/' | relative_url }})
 
 <div class="status-note">
-  <strong>Current release:</strong> Version 2.0.0 restores the Impactful Tom sparring voice and Bilyeu playbook synthesis, adds the zero-dependency <code>scripts/kpi_engine.py</code> CLI, trims maintainer evals and website assets out of installable archives, and ships compressed distributions for Codex, Claude Code, Antigravity, and Chat Projects.
+  <strong>Published release:</strong> <a href="https://github.com/Stunspot/impactful-tom/releases/tag/v2.0.0">Impactful Tom v2.0.0</a> is live with the restored sparring voice and Bilyeu playbook synthesis, the zero-dependency <code>scripts/kpi_engine.py</code> CLI, a 534 KB complete customer kit, standalone Codex archives, a 32 KB single-root Claude Code / Antigravity / generic skill archive, and <code>SHA256SUMS.txt</code>.
 </div>
 
 ## Choose your route
@@ -71,14 +71,14 @@ Intensity has one job here: cut through rationalization and put the decision und
 <div class="card-grid wide">
   <section class="card">
     <h3>Use it</h3>
-    <p><a href="{{ '/getting-started/' | relative_url }}">Stage prompts, KPI engine commands, and how to read a Founder Move.</a></p>
+    <p><a href="{{ '/getting-started/' | relative_url }}">Stage prompts, operating gears, KPI engine commands, and how to read a Founder Move.</a></p>
   </section>
   <section class="card">
     <h3>Install it</h3>
-    <p><a href="{{ '/install/' | relative_url }}">Install cleanly on Codex, Claude Code, Antigravity, or Chat Projects.</a></p>
+    <p><a href="{{ '/install/' | relative_url }}">Install, update, and uninstall cleanly on Codex, Claude Code, Antigravity, Gemini CLI, or Chat Projects.</a></p>
   </section>
   <section class="card">
     <h3>Verify it</h3>
-    <p><a href="{{ '/evidence/' | relative_url }}">Inspect provenance, v2.0.0 test coverage, and host verification boundaries.</a></p>
+    <p><a href="{{ '/evidence/' | relative_url }}">Inspect provenance, v2.0.0 observed test and release evidence, and host verification limits.</a></p>
   </section>
 </div>

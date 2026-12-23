@@ -1,0 +1,144 @@
+# Impactful Tom v2.0.0 — Hesperos Verification & Lint Receipt (R2)
+
+## Unit & Hostile-Mutation Tests
+Exit code: 0
+
+```
+test_all_documented_cli_examples_in_reference_execute_cleanly (test_kpi_engine.TestKpiEngine.test_all_documented_cli_examples_in_reference_execute_cleanly) ... ok
+test_case_init_overwrite_guard_and_validate (test_kpi_engine.TestKpiEngine.test_case_init_overwrite_guard_and_validate) ... ok
+test_case_init_rejects_existing_directory_with_json_error (test_kpi_engine.TestKpiEngine.test_case_init_rejects_existing_directory_with_json_error) ... ok
+test_cli_json_and_error_exit_codes (test_kpi_engine.TestKpiEngine.test_cli_json_and_error_exit_codes) ... ok
+test_edge_warnings_for_logos_churn_and_zero_cac (test_kpi_engine.TestKpiEngine.test_edge_warnings_for_logos_churn_and_zero_cac) ... ok
+test_experiment_gate_verdicts_and_multivariant (test_kpi_engine.TestKpiEngine.test_experiment_gate_verdicts_and_multivariant) ... ok
+test_mrr_bridge_catches_whale_churn_and_leaky_bucket (test_kpi_engine.TestKpiEngine.test_mrr_bridge_catches_whale_churn_and_leaky_bucket) ... ok
+test_mrr_bridge_rejects_impossible_churn (test_kpi_engine.TestKpiEngine.test_mrr_bridge_rejects_impossible_churn) ... ok
+test_runway_default_alive_and_cash_positive (test_kpi_engine.TestKpiEngine.test_runway_default_alive_and_cash_positive) ... ok
+test_runway_near_breakeven_date_overflow_handled_cleanly (test_kpi_engine.TestKpiEngine.test_runway_near_breakeven_date_overflow_handled_cleanly) ... ok
+test_runway_static_growth_and_burn_multiple (test_kpi_engine.TestKpiEngine.test_runway_static_growth_and_burn_multiple) ... ok
+test_runway_under_6_months_emits_warning_and_rejects_bad_inputs (test_kpi_engine.TestKpiEngine.test_runway_under_6_months_emits_warning_and_rejects_bad_inputs) ... ok
+test_unit_economics_positive_and_negative_margin (test_kpi_engine.TestKpiEngine.test_unit_economics_positive_and_negative_margin) ... ok
+test_content_gate_rejects_warning_label_and_impersonation (test_static_checks.StaticCheckFixtures.test_content_gate_rejects_warning_label_and_impersonation) ... ok
+test_current_repo_passes_all_static_gates (test_static_checks.StaticCheckFixtures.test_current_repo_passes_all_static_gates) ... ok
+test_distribution_topology_rejects_evals_bundled_in_runtime (test_static_checks.StaticCheckFixtures.test_distribution_topology_rejects_evals_bundled_in_runtime) ... ok
+test_distribution_topology_rejects_version_drift (test_static_checks.StaticCheckFixtures.test_distribution_topology_rejects_version_drift) ... ok
+test_documentation_gate_rejects_low_contrast_in_live_css (test_static_checks.StaticCheckFixtures.test_documentation_gate_rejects_low_contrast_in_live_css) ... ok
+test_documentation_gate_tracks_manifest_version_mismatch (test_static_checks.StaticCheckFixtures.test_documentation_gate_tracks_manifest_version_mismatch) ... ok
+test_release_exclusions_reject_private_filename (test_static_checks.StaticCheckFixtures.test_release_exclusions_reject_private_filename) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 5.397s
+
+OK
+```
+
+## Documentation Site Gate
+Exit code: 0
+
+```
+{
+  "check": "documentation_site",
+  "errors": [],
+  "status": "passed",
+  "warnings": []
+}
+```
+
+## Distribution Topology Gate
+Exit code: 0
+
+```
+{
+  "check": "distribution_topology",
+  "errors": [],
+  "status": "passed",
+  "warnings": []
+}
+```
+
+## Release Exclusions Gate
+Exit code: 0
+
+```
+{
+  "check": "release_exclusions",
+  "errors": [],
+  "status": "passed",
+  "warnings": []
+}
+```
+
+## Content Boundaries Gate
+Exit code: 0
+
+```
+{
+  "check": "content_boundaries",
+  "errors": [],
+  "status": "passed",
+  "warnings": []
+}
+```
+
+## Hesperos Accessible Markdown & Local Link Lint
+Exit code: 0
+
+```
+README.md: PASS (bounded source checks)
+START-HERE.md: PASS (bounded source checks)
+HOST-MATRIX.md: PASS (bounded source checks)
+DATA-AND-PRIVACY.md: PASS (bounded source checks)
+SECURITY.md: PASS (bounded source checks)
+SUPPORT.md: PASS (bounded source checks)
+TERMS-OF-USE.md: PASS (bounded source checks)
+NOTICE.md: PASS (bounded source checks)
+ATTRIBUTION.md: PASS (bounded source checks)
+TRADEMARKS.md: PASS (bounded source checks)
+CHANGELOG.md: PASS (bounded source checks)
+LICENSE.md: PASS (bounded source checks)
+docs\index.md: PASS (bounded source checks)
+docs\getting-started.md: PASS (bounded source checks)
+docs\installing-and-maintaining.md: PASS (bounded source checks)
+docs\privacy-and-boundaries.md: PASS (bounded source checks)
+docs\provenance-and-verification.md: PASS (bounded source checks)
+docs\troubleshooting.md: PASS (bounded source checks)
+```
+
+## Live mrr-bridge missing --start-logos check (expected exit 0 + warning)
+Exit code: 0
+
+```
+=== Impactful Tom KPI Engine :: mrr-bridge ===
+  ending_mrr: 45000.0
+  net_new_mrr: 5000.0
+  mom_growth_pct: 12.5
+  gross_revenue_churn_pct: 0.0
+  gross_revenue_retention_pct: 100.0
+  net_revenue_retention_pct: 100.0
+  saas_quick_ratio: None
+  logo_metrics:
+Warnings:
+  ! new_logos/churned_logos were supplied without --start-logos; pass --start-logos to compute logo churn and ARPA divergence.
+```
+
+## Live mrr-bridge --start-logos 0 check (expected exit 2)
+Exit code: 2
+
+```
+ERROR: start_logos must be > 0
+```
+
+## Documented Customer CLI Examples (10/10)
+Exit code: 0
+
+```
+README.md :: mrr-bridge -> exit 0
+README.md :: experiment-gate -> exit 0
+START-HERE.md :: mrr-bridge -> exit 0
+docs/getting-started.md :: mrr-bridge -> exit 0
+docs/getting-started.md :: experiment-gate -> exit 0
+docs/getting-started.md :: runway -> exit 0
+docs/getting-started.md :: unit-economics -> exit 0
+docs/getting-started.md :: case -> exit 0
+docs/getting-started.md :: case -> exit 0
+docs/installing-and-maintaining.md :: experiment-gate -> exit 0
+```

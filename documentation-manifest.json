@@ -74,7 +74,8 @@
     },
     {
       "path": "plugins/impactful-tom/assets/founder-constraint-mark.png",
-      "purpose": "Codex plugin listing and composer mark"
+      "purpose": "Codex plugin listing and composer mark",
+      "dimensions": "1024x1024"
     }
   ],
   "customer_docs": [
@@ -121,7 +122,8 @@
     ],
     "recovery": [
       "docs/troubleshooting.md",
-      "docs/installing-and-maintaining.md"
+      "docs/installing-and-maintaining.md",
+      "docs/404.html"
     ],
     "privacy_security": [
       "docs/privacy-and-boundaries.md",
@@ -147,5 +149,5 @@
       "TRADEMARKS.md"
     ]
   },
-  "claim_boundary": "This manifest identifies the v2.0.0 customer-document set. Verification status and host evidence live in docs/provenance-and-verification.md."
+  "claim_boundary": "This manifest identifies the v2.0.0 customer-document set. Authorship custody lives in verification/documentation/documentation-authorship.json; verification status and host evidence live in docs/provenance-and-verification.md."
 }
