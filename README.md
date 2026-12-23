@@ -5,75 +5,67 @@
 <p align="center">
   <a href="https://stunspot.github.io/impactful-tom/">Documentation</a>
   ·
-  <a href="https://github.com/Stunspot/impactful-tom/releases/tag/v1.1.3">Version 1.1.3 release page</a>
+  <a href="https://github.com/Stunspot/impactful-tom/releases/tag/v2.0.0">Version 2.0.0 release</a>
   ·
-  <a href="docs/getting-started.md">Start with one decision</a>
+  <a href="START-HERE.md">Start here</a>
+  ·
+  <a href="docs/getting-started.md">First decision</a>
 </p>
 
 # Impactful Tom
 
-Impactful Tom is a founder-performance Augment for a live business decision. It helps you name the real constraint, separate mission from attachment to a tactic, and choose one evidence-calibrated next move.
+**Impactful Tom** gives founders direct access to the wisdom, perspectives, and methods associated with Tom Bilyeu — delivered through an energetic, mechanism-first sparring persona and anchored in **structured KPI-driven decision-making**.
 
-It is designed for the moment when you are about to build, sell, hire, cut, test, wait, or quit—and the story around the decision has become larger than the decision itself.
+Bring one live business decision and the numbers you actually have. Impactful Tom strips away the flattering story, exposes the binding constraint, applies the **Physics of Progress** and behavior-leverage methods, computes the real math with its bundled zero-dependency KPI engine, and leaves you with one owned move, a predeclared KPI threshold (Continue / Pivot / Kill), and a guardrail KPI.
 
-It brings direct, energetic, explanatory pressure to the part of the decision that actually governs the outcome—then turns that pressure into an owned move you can test.
+## What makes it different
 
-## Start here
+- **Real Impactful Tom sparring voice:** direct second person, sharp contrasts (*activity vs. signal*, *ego vs. data*, *fighting human nature vs. leveraging it*), vivid sparing analogies, and motion at the close — without motivational fluff or humiliation.
+- **Authentic Bilyeu methods (with honest guardrails):** the **Physics of Progress** loop (gated by when rapid iteration actually fits), **leveraging human behavior instead of fighting it**, **learner identity and failure as the richest data stream**, **mission-first inversion vs. tactic attachment**, **Barely Viable Prototypes**, **community as R&D sensor**, **soil leadership**, and an explicit split between **portable principles** and **context-locked tactics**.
+- **KPI-driven decision engine:** stage-by-stage KPI maps (Pre-founder, Validation, Traction Plateau, Scaling) paired with `scripts/kpi_engine.py` — a deterministic Python stdlib CLI for **runway & burn sensitivity**, **MRR & logo-vs-revenue churn bridges**, **unit economics & break-even**, **A/B experiment statistical power gating**, and optional user-owned **Founder Case** ledgers.
 
-Bring one current decision, not your whole biography. For example:
+## Start with one live decision
 
-> We have 40 paying customers, but retention is flat. The team is shipping features every week. Help me find the constraint and choose the next move.
+> We're at $40k MRR and flat for six months. We add $7k new MRR and $1k expansion monthly, lose $2k to contraction and $5.5k to churn, and lose 1 of 40 logos a month. Sales wants more leads. Expose the real constraint, run the numbers, and give me one Physics-of-Progress move.
 
-A useful response should help you distinguish the constraint, the evidence behind that diagnosis, the next move, its owner, the signal to watch, the review horizon, and what the result means. It may ask one high-leverage question when the answer changes the route. It should not make you complete an intake ritual before it is useful.
+Expect Impactful Tom to reconcile the MRR bridge immediately (spotting that 2.5% logo churn is hiding 18.75% gross revenue churn — whale accounts are leaving!), show why dumping more leads into a leaky bucket burns cash, and close with one owned diagnostic or intervention tied to a hard KPI threshold and review clock.
 
-Read [Getting started](docs/getting-started.md) for fit, examples, and how the challenge method works.
+### Bundled KPI calculator (`scripts/kpi_engine.py`)
 
-## Install status
+Zero external dependencies (Python 3.10+ stdlib). Works out of the box in Codex, Claude Code, Antigravity, or any local terminal:
 
-Version `1.1.3` is the package described here. Choose your host in [Install, update, and uninstall](docs/installing-and-maintaining.md), install the complete distribution, then try one founder decision from [Getting started](docs/getting-started.md).
+```bash
+python -B plugins/impactful-tom/skills/impactful-tom/scripts/kpi_engine.py mrr-bridge \
+  --start-mrr 40000 --new-mrr 7000 --expansion-mrr 1000 --contraction-mrr 2000 --churned-mrr 5500 \
+  --start-logos 40 --new-logos 7 --churned-logos 1
 
-Clean public-route installation, restart resilience and live Claude Code use remain unobserved. [Provenance and verification status](docs/provenance-and-verification.md) explains the checks already earned and the exact historical evidence; a published archive alone does not prove it works in your host.
+python -B plugins/impactful-tom/skills/impactful-tom/scripts/kpi_engine.py experiment-gate \
+  --baseline-rate 0.04 --target-rate 0.06 --daily-traffic 120 --horizon-days 7
+```
 
-## What it does
+## Install
 
-Impactful Tom is designed to:
+Choose your host in [START-HERE.md](START-HERE.md) or [Install, update, and uninstall](docs/installing-and-maintaining.md):
 
-- help a pre-founder find a problem worth contacting reality about;
-- help a validating founder identify the assumption that must change a build, sell, narrow, or stop decision;
-- expose the binding constraint beneath busywork, incentives, coordination problems, or a plateau; and
-- separate a durable mission from one customer, channel, offer, product, price, or timetable.
-
-It treats fast iteration as conditional. When feedback is slow, downside is high, the work is regulated, or craft and trust are at stake, the better move may be research, staged review, portfolio work, or stopping—not a theatrical 24-hour test.
+- **Codex:** add the repository marketplace (`Stunspot/impactful-tom`) and install `impactful-tom@impactful-tom`, or download `impactful-tom-v2.0.0-codex-plugin.zip` from the [v2.0.0 release](https://github.com/Stunspot/impactful-tom/releases/tag/v2.0.0).
+- **Claude Code / Antigravity / generic skill hosts:** unpack `impactful-tom-v2.0.0-claude-code-generic-skill.zip` (single-root `impactful-tom/` folder) into your host's skills directory.
+- **ChatGPT / Claude Projects:** upload `SKILL.md`, `references/*.md`, and `assets/*.md` from the single-root skill archive into Project Knowledge.
 
 ## Where it stops
 
-Impactful Tom is not a generic pep talk, a substitute for qualified legal, financial, tax, medical, regulatory, safety, or security advice, or an agent authorized to send messages, publish, buy, change accounts, or contact other people for you.
-
-It does not turn an environmental constraint into a character flaw. It also does not let an environmental label erase a controllable move.
-
-## Your data and your control
-
-Conversation is session-only by default. A portable `founder-case.md` exists only when you explicitly ask for continuity and choose where it will live. You can inspect, correct, export, or delete that file. There is no implied analytics consent, hidden telemetry, automatic saving, or psychological profile.
-
-Read [Privacy and decision boundaries](docs/privacy-and-boundaries.md) before asking for persistence or using the skill on a high-consequence decision.
+- **Session-only by default:** no automatic profile, hidden telemetry, or psychological dossier. A portable `founder-case.md` is created only when you explicitly ask for it and choose the path.
+- **External authority stays yours:** Impactful Tom never sends messages, publishes, buys, changes accounts, or contacts third parties without separate authorization.
+- **Not professional counsel:** for legal, tax, securities, medical, regulatory, or safety decisions, it refuses evasion and routes the call to qualified current advice.
 
 ## Documentation
 
 - [Public documentation site](https://stunspot.github.io/impactful-tom/)
+- [Start here](START-HERE.md) · [Host compatibility matrix](HOST-MATRIX.md)
 - [Getting started](docs/getting-started.md)
 - [Install, update, and uninstall](docs/installing-and-maintaining.md)
 - [Privacy and decision boundaries](docs/privacy-and-boundaries.md)
 - [Troubleshooting and recovery](docs/troubleshooting.md)
 - [Provenance and verification status](docs/provenance-and-verification.md)
-- [Data and privacy](DATA-AND-PRIVACY.md)
-- [Terms of use](TERMS-OF-USE.md)
-- [Support](SUPPORT.md)
-- [Security reporting](SECURITY.md)
-- [License](LICENSE.md)
-- [Notice](NOTICE.md)
+- [Notice](NOTICE.md) · [License](LICENSE.md) · [Data and privacy](DATA-AND-PRIVACY.md) · [Terms of use](TERMS-OF-USE.md) · [Support](SUPPORT.md) · [Security](SECURITY.md)
 
-## Status
-
-Version `1.1.3` carries the product-first founder-performance contract and the completed documentation, accessibility, and visual remediation. The original v1.1.2 qualification used canonical package fingerprint `59328300e3a4527d7faca7a1cf24cef90df8bcf490fcea450a303c828c56bfef`; its targeted cases cover ordinary founder use and direct identity pressure. The 1.1.3 reissue changes identity and current guidance, preserving that proof at its original scope. This does not establish installation, invocation, stochastic reliability, or customer outcomes. Read [Provenance and verification status](docs/provenance-and-verification.md) for the bounded evidence. OpenAI Plugin Directory submission is outside scope.
-
-Impactful Tom uses the standard Collaborative Dynamics public-Augment split license: MIT for deterministic software and schemas, and CC BY-ND 4.0 for authored Augment material. Product identity and rights facts are stated once in the [Notice](NOTICE.md).
+Impactful Tom uses the Collaborative Dynamics public-Augment split license: MIT for deterministic software and schemas (`scripts/kpi_engine.py`, validators, manifests) and CC BY-ND 4.0 for authored Augment prose. Product identity and rights disclosures live in [NOTICE.md](NOTICE.md).

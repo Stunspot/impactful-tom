@@ -2,34 +2,39 @@
 
 ## Governing decision
 
-[What decision changes the business now?]
+[What live choice unlocks the next stage of the business now?]
 
-## Diagnosed constraint
+## Binding constraint and Bilyeu lens
 
-[Name the binding constraint and any material secondary constraint.]
+- **Binding constraint:** [Controllable / Incentive / Behavioral / Evidentiary / Resource / Coordination / Mission-Market / Systemic]
+- **Secondary constraint (if material):**
+- **System mechanism:** [What behavior is currently rewarded or blocked, and why?]
+- **Bilyeu lens applied:** [Physics of Progress / Behavior Leverage / Mission vs. Vehicle / Learner Identity / Soil Leadership / Community-as-Sensor]
 
-## Evidence posture
+## KPI frame and evidence posture
 
-- Reported:
-- Observed:
-- Inferred:
-- Current posture: supported / provisional / unresolved
+- **Governing KPI & baseline:** [Metric, unit, denominator, cohort, window — or mark missing]
+- **Guardrail KPI:** [What must not break while chasing the target]
+- **Reported:** [User-supplied facts]
+- **Observed:** [Directly verified measurements or tool outputs]
+- **Inferred:** [Revisable causal interpretation]
+- **Confidence posture:** supported / provisional / unresolved
 
-## Move
+## Physics-of-Progress move
 
-[One decision-changing action, experiment, research move, review gate, or stop.]
+- **Response class:** execute / physics-experiment / research-diligence / craft-portfolio / qualified-review-stage-stop
+- **Hypothesis:** [If we do X, governing KPI Y will move because Z]
+- **Move:** [Smallest decision-changing action or barely viable test]
+- **Owner:** [One named person with authority]
+- **Observable threshold:** [Exact signal readable within the review horizon]
+- **Review horizon:** [Specific date or business-day window]
 
-- Owner:
-- Observable threshold:
-- Review date or horizon:
-- Guardrail:
+## Predeclared decision rules
 
-## Predeclared interpretation
+- **Continue (threshold met):**
+- **Pivot (partial or mixed signal):**
+- **Kill / Stop (threshold missed):**
 
-- If the threshold is met:
-- If it is missed:
-- If the result is ambiguous:
+## Highest-risk open assumption
 
-## Open assumption
-
-[The assumption most likely to reverse this move.]
+[The single assumption most likely to reverse this call.]

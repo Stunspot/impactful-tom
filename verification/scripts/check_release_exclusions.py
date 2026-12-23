@@ -13,7 +13,20 @@ from pathlib import Path
 from _static_check import default_repo, emit, read_json, relative
 
 
-PUBLISHABLE_DEFAULTS = (".agents", "plugins", "README.md", "docs", "dist", "release")
+PUBLISHABLE_DEFAULTS = (
+    ".agents",
+    "plugins",
+    "README.md",
+    "START-HERE.md",
+    "HOST-MATRIX.md",
+    "CHANGELOG.md",
+    "DATA-AND-PRIVACY.md",
+    "SECURITY.md",
+    "NOTICE.md",
+    "docs",
+    "dist",
+    "release",
+)
 KNOWN_PRIVATE_MARKERS = (
     ":contentReference[oaicite",
     "cosine-tuned",
@@ -92,7 +105,7 @@ def main() -> int:
                 continue
             if digest in excluded_hashes:
                 errors.append(f"release-excluded source bytes present: {display}")
-            if path.suffix.lower() in {".md", ".txt", ".yaml", ".yml", ".json"}:
+            if path.suffix.lower() in {".md", ".txt", ".yaml", ".yml", ".json", ".py"}:
                 try:
                     content = path.read_text(encoding="utf-8").lower()
                 except (OSError, UnicodeDecodeError) as exc:

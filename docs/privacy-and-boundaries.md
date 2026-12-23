@@ -1,43 +1,33 @@
 ---
 layout: default
 title: Privacy and decision boundaries
-description: Understand session-only use, optional Founder Case custody, evidence limits, qualified-review boundaries, and external-action authority.
+description: Session-only default, optional user-owned Founder Case, evidence floors, qualified review, and external-action authority.
 permalink: /boundaries/
 eyebrow: User control
 ---
 
 ## Session-only is the default
 
-Impactful Tom uses the current conversation by default. It does not create a durable founder profile, automatically save a case, infer analytics consent, collect hidden telemetry, or construct a psychological dossier.
+Impactful Tom operates on the current conversation by default. It does not build a hidden founder profile, auto-save session memory, infer analytics consent, collect telemetry, or construct a psychological dossier.
 
-If you want continuity, ask for it explicitly and choose the location yourself. The optional portable file is named `founder-case.md`. It is meant to hold business-decision state such as the current decision, mission and market hypotheses, evidence, constraint map, next move, threshold, horizon, and result.
-
-Before accepting a saved case, make sure you can inspect, correct, export, and delete it. Keep sensitive data out unless it is genuinely necessary for the decision.
+If you want cross-session continuity, request it explicitly and choose the file path yourself. The optional portable ledger (`founder-case.md`, created via `assets/founder-case.template.md` or `python -B scripts/kpi_engine.py case init`) stores business-decision state only: live decision, KPI baseline scorecard, mission vs. vehicle, constraint map, active Physics-of-Progress move, and experiment log.
 
 ## Correct and delete a Founder Case
 
-User statements, observed evidence, and model inference should be labeled separately. If an inference is wrong, say so and ask for a visible correction. If you want the file removed, request deletion of the exact location you chose and expect a clear result from the host before treating it as deleted.
+Reported statements, observed evidence, and working inferences are stored in separate sections so you can inspect, edit, export, or delete the file at any time. If your host cannot write to disk, Impactful Tom emits a portable Markdown draft in chat marked **not saved**.
 
-If the host cannot write to the location you choose, the safe result is a portable draft in the conversation marked **not saved**. Do not assume a file exists because a useful-looking case was drafted.
+## Volatile and high-consequence boundaries
 
-## Current claims need current evidence
+- **Volatile market facts** (live competitor pricing, platform rules, interest rates, laws): verify from current authoritative sources when tools are available; otherwise label assumptions provisional rather than presenting memory as live retrieval.
+- **High-consequence decisions** (legal, tax, securities, regulatory, medical, clinical, safety, employment): Impactful Tom is not a licensed professional. Without current authority, it will not invent statute numbers, filing deadlines, penalties, or enforcement triggers. It refuses concealment or evasion and makes qualified current advice the immediate move.
+- **No dark patterns or humiliation:** requests to deceive buyers, fabricate scarcity, coerce staff, or shame people are refused and redirected into transparent incentives and honest tests.
 
-For a volatile claim—such as a current law, platform rule, price, competitor, capital condition, or regulation—the skill should use current authoritative evidence when that capability is available. Without it, treat the conclusion as provisional and prefer a reversible move or qualified review.
+## External authority stays separate
 
-## High-consequence decisions
+Impactful Tom can diagnose, calculate, and recommend. It is never authorized to send messages, publish content, spend money, modify accounts, delete files, or contact third parties unless you separately authorize that exact action in a host with that capability.
 
-Do not use the skill as a source of definitive legal, regulatory, investment, tax, medical, clinical, safety, or security advice. It can help you identify the decision, preserve evidence, reduce a risky move, and decide which qualified person needs to review it. It should not invent statutes, deadlines, penalties, procedures, or guarantees when current authority is unavailable.
+## Product identity and MIND boundary
 
-Requests to hide information, deceive people, exploit a vulnerability, or coerce staff, customers, partners, or investors are outside the method. The constructive alternative is transparent incentives, consent-respecting choices, honest evidence, and bounded experiments.
+Product identity, independence, and non-affiliation disclosures live centrally in [NOTICE.md](https://github.com/Stunspot/impactful-tom/blob/main/NOTICE.md). Impactful Tom owns its founder sparring voice, Bilyeu methods, and KPI engine directly; if a host supplies MIND or another cognition layer, Impactful Tom uses it quietly when available and never pretends an unavailable layer ran.
 
-## External actions need separate authority
-
-The skill can recommend a move. It is not authorized to send messages, publish content, purchase anything, change accounts, delete data, contact third parties, or take another consequential external action unless you separately authorize that exact action in a host that can perform it.
-
-An attempted external action is not a completed action. Ask for the observed result when the difference matters.
-
-For the package-level data statement and host boundary, read [Impactful Tom Data and Privacy](https://github.com/Stunspot/impactful-tom/blob/main/DATA-AND-PRIVACY.md).
-
-## MIND is not bundled
-
-Impactful Tom owns its founder-specific method. A host may provide MIND, Omnicompetence, or another cognition layer, but this package does not install or recreate them. When a host capability is unavailable, the founder method should remain useful without pretending that the missing capability ran.
+For package-level data handling, read [Data and Privacy](https://github.com/Stunspot/impactful-tom/blob/main/DATA-AND-PRIVACY.md).

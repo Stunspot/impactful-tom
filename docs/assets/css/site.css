@@ -1,11 +1,11 @@
 :root {
-  --navy-950: #120f0d;
-  --navy-900: #241b17;
-  --navy-800: #3a2a23;
-  --cyan-500: #c97136;
-  --cyan-700: #8b3f2f;
-  --cyan-800: #742f25;
-  --gold-500: #e2a13a;
+  --espresso-950: #120f0d;
+  --espresso-900: #241b17;
+  --espresso-800: #3a2a23;
+  --copper-500: #c97136;
+  --copper-700: #8b3f2f;
+  --copper-800: #742f25;
+  --brass-500: #e2a13a;
   --ink: #181311;
   --muted: #62544e;
   --line: #d8cec8;
@@ -48,13 +48,13 @@ img {
 }
 
 a {
-  color: var(--cyan-800);
+  color: var(--copper-800);
   text-decoration-thickness: 0.1em;
   text-underline-offset: 0.18em;
 }
 
 a:hover {
-  color: var(--navy-800);
+  color: var(--espresso-800);
 }
 
 a:focus-visible,
@@ -62,7 +62,7 @@ button:focus-visible,
 [tabindex]:focus-visible {
   outline: 3px solid #fffdf8;
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px var(--cyan-800);
+  box-shadow: 0 0 0 6px var(--copper-800);
   border-radius: 0.2rem;
 }
 
@@ -73,8 +73,8 @@ button:focus-visible,
   left: 0.75rem;
   padding: 0.7rem 1rem;
   border-radius: 0.5rem;
-  background: var(--gold-500);
-  color: var(--navy-950);
+  background: var(--brass-500);
+  color: var(--espresso-950);
   font-weight: 800;
   transform: translateY(-180%);
   transition: transform 120ms ease-out;
@@ -158,7 +158,7 @@ button:focus-visible,
 .prose h1,
 .prose h2,
 .prose h3 {
-  color: var(--navy-900);
+  color: var(--espresso-900);
   line-height: 1.15;
   text-wrap: balance;
 }
@@ -188,7 +188,7 @@ button:focus-visible,
 .prose blockquote {
   margin: 1.5rem 0;
   padding: 0.9rem 1.2rem;
-  border-left: 0.3rem solid var(--cyan-500);
+  border-left: 0.3rem solid var(--copper-500);
   border-radius: 0 0.7rem 0.7rem 0;
   background: #fbefe3;
   color: #45291f;
@@ -209,7 +209,7 @@ button:focus-visible,
   padding: 1.1rem;
   border: 1px solid #4b352a;
   border-radius: 0.8rem;
-  background: var(--navy-950);
+  background: var(--espresso-950);
   color: #fff7ed;
 }
 
@@ -238,12 +238,12 @@ button:focus-visible,
 
 .prose th {
   background: #eee4dc;
-  color: var(--navy-900);
+  color: var(--espresso-900);
 }
 
 .eyebrow {
   margin: 0 0 0.8rem;
-  color: var(--cyan-800);
+  color: var(--copper-800);
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.13em;
@@ -270,7 +270,7 @@ button:focus-visible,
   background:
     linear-gradient(135deg, rgb(201 113 54 / 14%), transparent 42%),
     radial-gradient(circle at 85% 30%, rgb(139 63 47 / 19%), transparent 24rem),
-    var(--navy-950);
+    var(--espresso-950);
   box-shadow: 0 30px 80px rgb(18 15 13 / 32%);
   color: #fffaf3;
 }
@@ -281,7 +281,7 @@ button:focus-visible,
   bottom: -9rem;
   width: 24rem;
   height: 24rem;
-  border: 1px solid rgb(255 176 0 / 34%);
+  border: 1px solid rgb(226 161 58 / 34%);
   border-radius: 50%;
   content: "";
 }
@@ -329,15 +329,15 @@ button:focus-visible,
   padding: 0.7rem 1rem;
   border: 1px solid #e4a852;
   border-radius: 0.65rem;
-  background: var(--cyan-500);
-  color: var(--navy-950);
+  background: var(--copper-500);
+  color: var(--espresso-950);
   font-weight: 800;
   text-decoration: none;
 }
 
 .button:hover {
   background: #efbd72;
-  color: var(--navy-950);
+  color: var(--espresso-950);
 }
 
 .button--quiet {
@@ -388,7 +388,7 @@ button:focus-visible,
 .journey li {
   position: relative;
   padding: 2.8rem 1rem 1rem;
-  border-top: 0.25rem solid var(--cyan-500);
+  border-top: 0.25rem solid var(--copper-500);
   border-radius: 0.65rem;
   background: #f8eadf;
   color: #45291f;
@@ -399,7 +399,7 @@ button:focus-visible,
   position: absolute;
   top: 0.7rem;
   left: 1rem;
-  color: var(--navy-800);
+  color: var(--espresso-800);
   content: "0" counter(journey);
   font-size: 0.78rem;
   font-weight: 900;
@@ -415,13 +415,13 @@ button:focus-visible,
 }
 
 .status-note strong {
-  color: var(--navy-900);
+  color: var(--espresso-900);
 }
 
 .site-footer {
   padding-block: 2.5rem 2rem;
   border-top: 1px solid rgb(255 255 255 / 12%);
-  background: var(--navy-950);
+  background: var(--espresso-950);
   color: #eadfd6;
 }
 
@@ -554,7 +554,7 @@ button:focus-visible,
   .prose h3,
   .eyebrow,
   .status-note strong {
-    color: #f4f8ff;
+    color: #fffdf8;
   }
 
   .prose blockquote {

@@ -3,7 +3,7 @@
   "product": {
     "slug": "impactful-tom",
     "name": "Impactful Tom",
-    "version": "1.1.3"
+    "version": "2.0.0"
   },
   "status": "customer-journey-complete",
   "owner": "Collaborative Dynamics",
@@ -74,12 +74,13 @@
     },
     {
       "path": "plugins/impactful-tom/assets/founder-constraint-mark.png",
-      "purpose": "Codex plugin listing and composer mark",
-      "dimensions": "1254x1254"
+      "purpose": "Codex plugin listing and composer mark"
     }
   ],
   "customer_docs": [
     "README.md",
+    "START-HERE.md",
+    "HOST-MATRIX.md",
     "docs/index.md",
     "docs/404.html",
     "docs/getting-started.md",
@@ -100,14 +101,18 @@
   "moments": {
     "orientation": [
       "README.md",
+      "START-HERE.md",
       "docs/index.md",
       "docs/getting-started.md"
     ],
     "installation": [
+      "START-HERE.md",
+      "HOST-MATRIX.md",
       "docs/installing-and-maintaining.md",
       "docs/troubleshooting.md"
     ],
     "first_value": [
+      "START-HERE.md",
       "docs/getting-started.md"
     ],
     "normal_use": [
@@ -125,6 +130,7 @@
       "SECURITY.md"
     ],
     "evidence_limits": [
+      "HOST-MATRIX.md",
       "docs/provenance-and-verification.md",
       "docs/privacy-and-boundaries.md"
     ],
@@ -141,5 +147,5 @@
       "TRADEMARKS.md"
     ]
   },
-  "claim_boundary": "This manifest identifies the exact customer-document set. It does not establish product behavior, host installation, rights clearance, publication, or customer outcomes."
+  "claim_boundary": "This manifest identifies the v2.0.0 customer-document set. Verification status and host evidence live in docs/provenance-and-verification.md."
 }

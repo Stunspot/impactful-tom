@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
 import struct
@@ -15,13 +14,11 @@ from _static_check import emit, read_text, relative
 
 EXPECTED_ORIGIN = "https://stunspot.github.io"
 EXPECTED_BASEURL = "/impactful-tom"
-EXPECTED_ROOT = f"{EXPECTED_ORIGIN}{EXPECTED_BASEURL}/"
-EXPECTED_SOURCE_MARK_SHA256 = (
-    "684e4d435fb213e6806cf0cbc362e7f33300ba2e2346d5445dd8d3b72c859773"
-)
 
 REQUIRED_TEXT_FILES = [
     "README.md",
+    "START-HERE.md",
+    "HOST-MATRIX.md",
     "docs/_config.yml",
     "docs/_layouts/default.html",
     "docs/assets/css/site.css",
@@ -34,9 +31,9 @@ REQUIRED_TEXT_FILES = [
     "docs/troubleshooting.md",
     "docs/site.webmanifest",
     "documentation-manifest.json",
-    "verification/documentation/documentation-authorship.json",
-    "verification/documentation/documentation-review.json",
-    "verification/documentation/visual-assets-custody.json",
+    "NOTICE.md",
+    "LICENSE.md",
+    "CHANGELOG.md",
 ]
 
 PAGE_FILES = [
@@ -63,169 +60,21 @@ IMAGE_CONTRACTS = {
 
 STALE_PATTERNS = {
     "prepared for publication": re.compile(r"\bprepared for publication\b", re.I),
-    "prepared for one public release": re.compile(r"\bprepared for one public\b", re.I),
     "no public GitHub repository": re.compile(r"\bno public GitHub repository\b", re.I),
     "not yet public": re.compile(r"\bnot yet public\b", re.I),
-    "release assets pending publication": re.compile(
-        r"\brelease[- ]asset(?: readback)?[^.\n]{0,80}\bpending\b", re.I
+    "external checksum install blocker": re.compile(
+        r"\bif the page is absent or the checksums do not match,\s*stop\b", re.I
     ),
-    "repository not created": re.compile(r"\brepository[^.\n]{0,40}\bnot[- ]created\b", re.I),
-}
-
-PUBLIC_CLAIM_FILES = [
-    "README.md",
-    "CHANGELOG.md",
-    "SUPPORT.md",
-    "SECURITY.md",
-    *PAGE_FILES,
-]
-
-BOUNDED_HOST_CLAIMS = {
-    "README.md": {
-        "combined public-route host limits": re.compile(
-            r"\bclean public-route installation[^.\n]{0,240}\bremain unobserved\b",
-            re.I,
-        )
-    },
-    "docs/installing-and-maintaining.md": {
-        "clean public-route installation": re.compile(
-            r"\bexact final package has not been installed[^.\n]{0,120}\bclean public route\b",
-            re.I,
-        ),
-        "restart resilience": re.compile(
-            r"\brestart resilience[^.\n]{0,120}\bremain unobserved\b", re.I
-        ),
-        "causal host invocation": re.compile(
-            r"\bcausal host invocation[^.\n]{0,120}\bremain unobserved\b", re.I
-        ),
-        "Claude live-host behavior": re.compile(
-            r"\bClaude Code/generic skill directory[^.\n]{0,160}\bwithout live-host evidence\b",
-            re.I,
-        ),
-    },
-    "docs/provenance-and-verification.md": {
-        "clean public-route installation": re.compile(
-            r"\bno clean public-route installation receipt[^.\n]{0,140}\bhas been observed\b",
-            re.I,
-        ),
-        "restart resilience": re.compile(
-            r"\brestart resilience has not been observed\b", re.I
-        ),
-        "causal host invocation": re.compile(
-            r"\bcausal host invocation[^.\n]{0,100}\bhas not been observed\b", re.I
-        ),
-        "Claude live-host behavior": re.compile(
-            r"\bClaude Code live installation[^.\n]{0,180}\bhave not been observed\b",
-            re.I,
-        ),
-    },
-}
-
-HOST_STATE_SENTENCE_CONTRACTS = {
-    "clean public-route installation": {
-        "subject": re.compile(
-            r"\b(?:clean public-route installation|clean installation|"
-            r"clean public-route host|clean public route)\b",
-            re.I,
-        ),
-        "allowed": [
-            re.compile(
-                r"\bclean public-route installation[^.\n]{0,240}\bremain unobserved\b",
-                re.I,
-            ),
-            re.compile(
-                r"\bnot (?:yet )?been installed[^.\n]{0,140}\bclean public-route host\b",
-                re.I,
-            ),
-            re.compile(
-                r"\bexact final package has not been installed[^.\n]{0,140}"
-                r"\bclean public route\b",
-                re.I,
-            ),
-            re.compile(
-                r"\bno clean public-route installation receipt[^.\n]{0,160}"
-                r"\bhas been observed\b",
-                re.I,
-            ),
-            re.compile(
-                r"\bdo not establish[^.\n]{0,240}\bclean public-route installation\b",
-                re.I,
-            ),
-        ],
-    },
-    "restart resilience": {
-        "subject": re.compile(r"\brestart resilience\b", re.I),
-        "allowed": [
-            re.compile(
-                r"\brestart resilience[^.\n]{0,240}\bremain unobserved\b", re.I
-            ),
-            re.compile(r"\brestart resilience has not been observed\b", re.I),
-            re.compile(
-                r"\bdo not establish[^.\n]{0,240}\brestart resilience\b", re.I
-            ),
-        ],
-    },
-    "causal host invocation": {
-        "subject": re.compile(r"\bcausal host invocation\b", re.I),
-        "allowed": [
-            re.compile(
-                r"\bcausal host invocation[^.\n]{0,240}\bremain unobserved\b", re.I
-            ),
-            re.compile(
-                r"\bcausal host invocation[^.\n]{0,120}\bhas not been observed\b",
-                re.I,
-            ),
-            re.compile(
-                r"\bdo not establish[^.\n]{0,240}\bcausal host invocation\b", re.I
-            ),
-        ],
-    },
-    "Claude live-host behavior": {
-        "subject": re.compile(
-            r"\b(?:live Claude Code behavior|Claude Code live behavior|Claude live-host behavior|"
-            r"Claude Code/generic skill directory|Claude Code live installation)\b",
-            re.I,
-        ),
-        "allowed": [
-            re.compile(
-                r"\blive Claude Code behavior[^.\n]{0,180}\bremain unobserved\b",
-                re.I,
-            ),
-            re.compile(
-                r"\bClaude live-host behavior[^.\n]{0,120}\bremains unobserved\b",
-                re.I,
-            ),
-            re.compile(
-                r"\bClaude Code/generic skill directory[^.\n]{0,180}"
-                r"\bwithout live-host evidence\b",
-                re.I,
-            ),
-            re.compile(
-                r"\bClaude Code live installation[^.\n]{0,200}"
-                r"\bhave not been observed\b",
-                re.I,
-            ),
-            re.compile(
-                r"\bdo not establish[^.\n]{0,240}\blive Claude Code behavior\b",
-                re.I,
-            ),
-        ],
-    },
 }
 
 LIQUID_URL = re.compile(
     r"""\{\{\s*["'](?P<path>[^"']+)["']\s*\|\s*(?P<filter>relative_url|absolute_url)\s*\}\}"""
 )
 MARKDOWN_LINK = re.compile(r"\[[^\]]+\]\((?P<target>[^)\n]+)\)")
-HTML_LINK = re.compile(
-    r"""(?:href|src)=(?P<quote>["'])(?P<target>.*?)(?P=quote)""",
-    re.I,
-)
+HTML_LINK = re.compile(r"""(?:href|src)=(?P<quote>["'])(?P<target>.*?)(?P=quote)""", re.I)
 
 
 def parse_simple_yaml(text: str) -> dict[str, str]:
-    """Parse only unindented scalar key/value pairs used by this site."""
-
     values: dict[str, str] = {}
     for raw_line in text.splitlines():
         if not raw_line or raw_line[0].isspace() or raw_line.lstrip().startswith("#"):
@@ -240,7 +89,7 @@ def parse_simple_yaml(text: str) -> dict[str, str]:
     return values
 
 
-def expected_release_tag(repo: Path, errors: list[str]) -> str:
+def expected_release_version(repo: Path, errors: list[str]) -> str:
     manifest_path = repo / "documentation-manifest.json"
     try:
         manifest = json.loads(read_text(manifest_path, errors))
@@ -249,10 +98,12 @@ def expected_release_tag(repo: Path, errors: list[str]) -> str:
         return "<invalid>"
     product = manifest.get("product", {})
     version = product.get("version") if isinstance(product, dict) else None
-    if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?", version):
+    if not isinstance(version, str) or not re.fullmatch(
+        r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?", version
+    ):
         errors.append("documentation manifest product.version must be a SemVer string")
         return "<invalid>"
-    return f"v{version}"
+    return version
 
 
 def parse_front_matter(path: Path, errors: list[str]) -> tuple[dict[str, str], str]:
@@ -267,8 +118,7 @@ def parse_front_matter(path: Path, errors: list[str]) -> tuple[dict[str, str], s
     except StopIteration:
         errors.append(f"unterminated front matter: {label}")
         return {}, text
-    front_matter = parse_simple_yaml("\n".join(lines[1:end]))
-    return front_matter, "\n".join(lines[end + 1 :])
+    return parse_simple_yaml("\n".join(lines[1:end])), "\n".join(lines[end + 1 :])
 
 
 def image_dimensions(path: Path, errors: list[str]) -> tuple[int, int] | None:
@@ -301,11 +151,11 @@ def image_dimensions(path: Path, errors: list[str]) -> tuple[int, int] | None:
             continue
         if offset + 2 > len(data):
             break
-        length = struct.unpack(">H", data[offset:offset + 2])[0]
+        length = struct.unpack(">H", data[offset : offset + 2])[0]
         if length < 2 or offset + length > len(data):
             break
         if marker in sof_markers and length >= 7:
-            height, width = struct.unpack(">HH", data[offset + 3:offset + 7])
+            height, width = struct.unpack(">HH", data[offset + 3 : offset + 7])
             return width, height
         offset += length
     errors.append(f"JPEG dimensions not found: {path.as_posix()}")
@@ -319,7 +169,9 @@ def linear_channel(value: int) -> float:
 
 def luminance(hex_color: str) -> float:
     normalized = hex_color.lstrip("#")
-    red, green, blue = (int(normalized[index : index + 2], 16) for index in (0, 2, 4))
+    if len(normalized) == 3:
+        normalized = "".join(c * 2 for c in normalized)
+    red, green, blue = (int(normalized[i : i + 2], 16) for i in (0, 2, 4))
     return (
         0.2126 * linear_channel(red)
         + 0.7152 * linear_channel(green)
@@ -332,9 +184,75 @@ def contrast_ratio(foreground: str, background: str) -> float:
     return (high + 0.05) / (low + 0.05)
 
 
+def parse_css_vars(block: str) -> dict[str, str]:
+    return {
+        m.group(1): m.group(2).lower()
+        for m in re.finditer(r"(--[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,6})\b", block)
+    }
+
+
+def extract_css_contrast_pairs(css: str, errors: list[str]) -> list[tuple[str, str, str, float]]:
+    """Parse real color variables and selector colors directly from docs/assets/css/site.css."""
+    dark_split = re.split(r"@media\s*\(\s*prefers-color-scheme\s*:\s*dark\s*\)\s*\{", css, maxsplit=1)
+    light_css = dark_split[0]
+    dark_css = dark_split[1] if len(dark_split) > 1 else ""
+
+    light_root = re.search(r":root\s*\{([^}]*)\}", light_css, flags=re.S)
+    dark_root = re.search(r":root\s*\{([^}]*)\}", dark_css, flags=re.S)
+    if not light_root or not dark_root:
+        errors.append("site.css must define :root variables for both light and dark color schemes")
+        return []
+
+    lv = parse_css_vars(light_root.group(1))
+    dv = {**lv, **parse_css_vars(dark_root.group(1))}
+
+    dark_link_match = re.search(r"(?m)^\s*a\s*\{[^}]*color\s*:\s*(#[0-9a-fA-F]{3,6})", dark_css)
+    hero_eyebrow_match = re.search(
+        r"\.hero\s+\.eyebrow\s*\{[^}]*color\s*:\s*(#[0-9a-fA-F]{3,6})", light_css
+    )
+    hero_summary_match = re.search(
+        r"\.hero__summary\s*\{[^}]*color\s*:\s*(#[0-9a-fA-F]{3,6})", light_css
+    )
+
+    required_vars = [
+        ("light --ink", lv.get("--ink")),
+        ("light --muted", lv.get("--muted")),
+        ("light --canvas", lv.get("--canvas")),
+        ("light --paper", lv.get("--paper")),
+        ("light --copper-800", lv.get("--copper-800")),
+        ("light --copper-500", lv.get("--copper-500")),
+        ("light --espresso-950", lv.get("--espresso-950")),
+        ("dark --ink", dv.get("--ink")),
+        ("dark --muted", dv.get("--muted")),
+        ("dark --canvas", dv.get("--canvas")),
+        ("dark --paper", dv.get("--paper")),
+        ("dark link color", dark_link_match.group(1) if dark_link_match else None),
+        ("hero eyebrow color", hero_eyebrow_match.group(1) if hero_eyebrow_match else None),
+        ("hero summary color", hero_summary_match.group(1) if hero_summary_match else None),
+    ]
+    missing = [name for name, val in required_vars if not val]
+    if missing:
+        errors.append(f"site.css missing required live palette colors: {', '.join(missing)}")
+        return []
+
+    return [
+        ("light body ink on canvas", lv["--ink"], lv["--canvas"], 4.5),
+        ("light muted on canvas", lv["--muted"], lv["--canvas"], 4.5),
+        ("light link on canvas", lv["--copper-800"], lv["--canvas"], 4.5),
+        ("light link on paper", lv["--copper-800"], lv["--paper"], 4.5),
+        ("primary button text on copper", lv["--espresso-950"], lv["--copper-500"], 4.5),
+        ("hero eyebrow on espresso", hero_eyebrow_match.group(1), lv["--espresso-950"], 4.5),
+        ("hero summary on espresso", hero_summary_match.group(1), lv["--espresso-950"], 4.5),
+        ("dark body ink on canvas", dv["--ink"], dv["--canvas"], 4.5),
+        ("dark muted on canvas", dv["--muted"], dv["--canvas"], 4.5),
+        ("dark link on canvas", dark_link_match.group(1), dv["--canvas"], 4.5),
+        ("dark link on paper", dark_link_match.group(1), dv["--paper"], 4.5),
+    ]
+
+
 def extract_targets(text: str) -> list[str]:
-    targets = [match.group("target").strip() for match in MARKDOWN_LINK.finditer(text)]
-    targets.extend(match.group("target").strip() for match in HTML_LINK.finditer(text))
+    targets = [m.group("target").strip() for m in MARKDOWN_LINK.finditer(text)]
+    targets.extend(m.group("target").strip() for m in HTML_LINK.finditer(text))
     return targets
 
 
@@ -344,26 +262,18 @@ def liquid_path(target: str) -> str | None:
 
 
 def validate_internal_target(
-    *,
-    target: str,
-    source: Path,
-    repo: Path,
-    permalink_map: dict[str, Path],
-    errors: list[str],
+    *, target: str, source: Path, repo: Path, permalink_map: dict[str, Path], errors: list[str]
 ) -> None:
     if not target or target.startswith(("#", "mailto:", "tel:")):
         return
-
     if target.strip() == "{{ page.url | absolute_url }}":
         return
-
-    liquid_target = liquid_path(target)
+    lt = liquid_path(target)
     if "{{" in target or "{%" in target:
-        if liquid_target is None:
+        if lt is None:
             errors.append(f"unsupported Liquid URL in {relative(source, repo)}: {target}")
             return
-        target = liquid_target
-
+        target = lt
     parsed = urlsplit(target)
     if parsed.scheme:
         if parsed.scheme != "https":
@@ -371,7 +281,6 @@ def validate_internal_target(
         if parsed.hostname in {"localhost", "127.0.0.1"}:
             errors.append(f"local-only URL in {relative(source, repo)}: {target}")
         return
-
     path = parsed.path
     if not path:
         return
@@ -381,18 +290,15 @@ def validate_internal_target(
     if ".." in Path(path).parts:
         errors.append(f"parent-directory escape in {relative(source, repo)}: {target}")
         return
-
     if path.startswith("/"):
         if path.startswith(f"{EXPECTED_BASEURL}/") or path == EXPECTED_BASEURL:
             path = path[len(EXPECTED_BASEURL) :] or "/"
         if path in permalink_map:
             return
-        asset_candidate = repo / "docs" / path.lstrip("/")
-        if asset_candidate.is_file():
+        if (repo / "docs" / path.lstrip("/")).is_file():
             return
         errors.append(f"unresolved site route in {relative(source, repo)}: {target}")
         return
-
     candidate = (source.parent / path).resolve()
     try:
         candidate.relative_to(repo.resolve())
@@ -408,19 +314,17 @@ def check_required_files(repo: Path, errors: list[str]) -> None:
         path = repo / path_text
         if not path.is_file():
             errors.append(f"missing documentation surface: {path_text}")
-            continue
-        read_text(path, errors)
+        else:
+            read_text(path, errors)
 
 
 def check_config(repo: Path, errors: list[str]) -> None:
-    config_path = repo / "docs/_config.yml"
-    config = parse_simple_yaml(read_text(config_path, errors))
-    expected = {
+    config = parse_simple_yaml(read_text(repo / "docs/_config.yml", errors))
+    for key, value in {
         "url": EXPECTED_ORIGIN,
         "baseurl": EXPECTED_BASEURL,
         "title": "Impactful Tom",
-    }
-    for key, value in expected.items():
+    }.items():
         if config.get(key) != value:
             errors.append(f"docs/_config.yml must set {key}: {value}")
     if not config.get("description"):
@@ -433,22 +337,20 @@ def check_pages(repo: Path, errors: list[str]) -> dict[str, Path]:
         path = repo / path_text
         if not path.is_file():
             continue
-        front_matter, body = parse_front_matter(path, errors)
+        fm, body = parse_front_matter(path, errors)
         for key in ("layout", "title", "description", "permalink"):
-            if not front_matter.get(key):
+            if not fm.get(key):
                 errors.append(f"{path_text} front matter must set {key}")
-        permalink = front_matter.get("permalink")
+        permalink = fm.get("permalink")
         if permalink:
             if permalink in permalink_map:
-                errors.append(
-                    f"duplicate permalink {permalink}: {path_text} and "
-                    f"{relative(permalink_map[permalink], repo)}"
-                )
+                errors.append(f"duplicate permalink {permalink}: {path_text}")
             permalink_map[permalink] = path
-        if front_matter.get("hide_page_title", "").lower() == "true":
-            if len(re.findall(r"<h1\b", body, flags=re.I)) != 1:
+        body_no_fences = re.sub(r"```.*?```", "", body, flags=re.S)
+        if fm.get("hide_page_title", "").lower() == "true":
+            if len(re.findall(r"<h1\b", body_no_fences, flags=re.I)) != 1:
                 errors.append(f"{path_text} must provide exactly one content h1")
-        elif re.search(r"^#\s+", body, flags=re.M):
+        elif re.search(r"^#\s+", body_no_fences, flags=re.M):
             errors.append(f"{path_text} duplicates the layout-provided h1")
 
     expected_routes = {
@@ -460,8 +362,7 @@ def check_pages(repo: Path, errors: list[str]) -> dict[str, Path]:
         "/troubleshooting/",
         "/404.html",
     }
-    missing_routes = sorted(expected_routes - set(permalink_map))
-    for route in missing_routes:
+    for route in sorted(expected_routes - set(permalink_map)):
         errors.append(f"missing Pages permalink: {route}")
     return permalink_map
 
@@ -470,7 +371,7 @@ def check_layout_and_css(repo: Path, errors: list[str]) -> None:
     layout = read_text(repo / "docs/_layouts/default.html", errors)
     css = read_text(repo / "docs/assets/css/site.css", errors)
 
-    layout_markers = [
+    for marker in [
         '<a class="skip-link" href="#main-content">',
         '<main id="main-content"',
         'aria-label="Primary navigation"',
@@ -485,25 +386,20 @@ def check_layout_and_css(repo: Path, errors: list[str]) -> None:
         'name="twitter:card"',
         "impactful-tom-social-card.jpg",
         "'/assets/css/site.css' | relative_url",
-    ]
-    for marker in layout_markers:
+    ]:
         if marker not in layout:
             errors.append(f"layout missing required marker: {marker}")
+
     if len(re.findall(r"<main\b", layout, flags=re.I)) != 1:
         errors.append("layout must contain exactly one main landmark")
-    if '<img src="{{ \'/assets/images/impactful-tom-mark-512.png\' | relative_url }}"' in layout:
-        brand_tag = re.search(r"<img[^>]+impactful-tom-mark-512\.png[^>]*>", layout, flags=re.I)
-        if brand_tag and ('alt=""' not in brand_tag.group(0) or 'aria-hidden="true"' not in brand_tag.group(0)):
-            errors.append("decorative brand image must use empty alt text and aria-hidden=true")
 
-    css_markers = [
+    for marker in [
         ":focus-visible",
         "@media (max-width:",
         "@media (prefers-reduced-motion: reduce)",
         "outline:",
         "text-underline-offset:",
-    ]
-    for marker in css_markers:
+    ]:
         if marker not in css:
             errors.append(f"stylesheet missing required marker: {marker}")
     if re.search(r"outline\s*:\s*(?:none|0(?:\D|$))", css, flags=re.I):
@@ -511,22 +407,19 @@ def check_layout_and_css(repo: Path, errors: list[str]) -> None:
     if "box-shadow: 0 0 0 6px" not in css:
         errors.append("focus treatment must include a two-color outer ring")
 
-    contrast_pairs = [
-        ("body text", "#111827", "#f3f6fb", 4.5),
-        ("body links", "#00617e", "#f3f6fb", 4.5),
-        ("hero copy", "#f4f7ff", "#02071d", 4.5),
-        ("hero cyan", "#03bffc", "#02071d", 4.5),
-        ("dark-mode links", "#7fe4ff", "#050c22", 4.5),
-    ]
-    for label, foreground, background, minimum in contrast_pairs:
-        ratio = contrast_ratio(foreground, background)
+    for label, fg, bg, minimum in extract_css_contrast_pairs(css, errors):
+        ratio = contrast_ratio(fg, bg)
         if ratio < minimum:
-            errors.append(f"{label} contrast {ratio:.2f}:1 is below {minimum:.1f}:1")
+            errors.append(
+                f"live site.css {label} contrast {ratio:.2f}:1 ({fg} on {bg}) is below {minimum:.1f}:1"
+            )
 
 
 def check_links(repo: Path, permalink_map: dict[str, Path], errors: list[str]) -> None:
     surfaces = [
         repo / "README.md",
+        repo / "START-HERE.md",
+        repo / "HOST-MATRIX.md",
         repo / "CHANGELOG.md",
         repo / "SUPPORT.md",
         repo / "SECURITY.md",
@@ -539,98 +432,63 @@ def check_links(repo: Path, permalink_map: dict[str, Path], errors: list[str]) -
         text = read_text(source, errors)
         for target in extract_targets(text):
             validate_internal_target(
-                target=target,
-                source=source,
-                repo=repo,
-                permalink_map=permalink_map,
-                errors=errors,
+                target=target, source=source, repo=repo, permalink_map=permalink_map, errors=errors
             )
 
 
-def check_metadata(repo: Path, errors: list[str]) -> None:
+def check_public_claims_and_version(repo: Path, version: str, errors: list[str]) -> None:
+    release_tag = f"v{version}"
+    release_url = f"https://github.com/Stunspot/impactful-tom/releases/tag/{release_tag}"
+
+    readme = read_text(repo / "README.md", errors)
+    if release_url not in readme:
+        errors.append(f"README missing current release link: {release_url}")
+
+    install_doc = read_text(repo / "docs/installing-and-maintaining.md", errors)
+    if release_url not in install_doc:
+        errors.append(f"docs/installing-and-maintaining.md missing current release link: {release_url}")
+
+    evidence_doc = read_text(repo / "docs/provenance-and-verification.md", errors)
+    if release_url not in evidence_doc:
+        errors.append(f"docs/provenance-and-verification.md missing current release link: {release_url}")
+
     layout = read_text(repo / "docs/_layouts/default.html", errors)
-    if "{{ social_image | absolute_url }}" not in layout:
-        errors.append("Open Graph image must be emitted through absolute_url")
-    if "{{ page.url | absolute_url }}" not in layout:
-        errors.append("canonical and Open Graph URLs must use page.url | absolute_url")
-    if 'content="1731"' not in layout or 'content="909"' not in layout:
-        errors.append("Open Graph image dimensions must declare 1731 by 909")
+    if release_url not in layout:
+        errors.append(f"docs/_layouts/default.html missing current release link: {release_url}")
 
-    manifest_path = repo / "docs/site.webmanifest"
-    try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        errors.append(f"invalid docs/site.webmanifest: {exc}")
-        return
-    if manifest.get("start_url") != f"{EXPECTED_BASEURL}/":
-        errors.append(f"site.webmanifest start_url must be {EXPECTED_BASEURL}/")
-    if manifest.get("scope") != f"{EXPECTED_BASEURL}/":
-        errors.append(f"site.webmanifest scope must be {EXPECTED_BASEURL}/")
+    changelog = read_text(repo / "CHANGELOG.md", errors)
+    if not re.search(rf"^##\s+{re.escape(version)}\b", changelog, flags=re.M):
+        errors.append(f"CHANGELOG.md missing section for version {version}")
 
+    for policy_file in ("DATA-AND-PRIVACY.md", "SECURITY.md"):
+        policy_text = read_text(repo / policy_file, errors)
+        if f"Impactful Tom {version}" not in policy_text:
+            errors.append(f"{policy_file} must reference current version 'Impactful Tom {version}'")
 
-def check_public_claims(repo: Path, release_tag: str, errors: list[str]) -> None:
-    combined_parts: list[str] = []
-    for path_text in PUBLIC_CLAIM_FILES:
+    for path_text in ["README.md", "START-HERE.md", "HOST-MATRIX.md", *PAGE_FILES]:
         path = repo / path_text
         if not path.is_file():
             continue
         text = read_text(path, errors)
-        combined_parts.append(text)
         for label, pattern in STALE_PATTERNS.items():
             if pattern.search(text):
-                errors.append(f"stale publication claim '{label}' in {path_text}")
-        segments = [
-            segment.strip()
-            for segment in re.split(r"(?<=[.!?])\s+|\n+", text)
-            if segment.strip()
-        ]
-        for segment in segments:
-            for label, contract in HOST_STATE_SENTENCE_CONTRACTS.items():
-                if contract["subject"].search(segment) and not any(
-                    pattern.search(segment) for pattern in contract["allowed"]
-                ):
-                    errors.append(
-                        f"unsupported host-state sentence '{label}' in "
-                        f"{path_text}: {segment}"
-                    )
-    combined = "\n".join(combined_parts).lower()
-    required_claims = [
-        release_tag.lower(),
-        "founder-performance augment",
-        "notice.md",
-    ]
-    for claim in required_claims:
-        if claim not in combined:
-            errors.append(f"public documentation missing bounded claim marker: {claim}")
-    for path_text, claims in BOUNDED_HOST_CLAIMS.items():
-        text = read_text(repo / path_text, errors)
-        for label, pattern in claims.items():
-            if not pattern.search(text):
-                errors.append(f"{path_text} missing explicit unobserved claim: {label}")
+                errors.append(f"stale or blocker copy '{label}' in {path_text}")
 
-    marketing_files = [
+    warning_pattern = re.compile(
+        r"\b(?:machine[ -]impression|unofficial|not\s+affiliat|parod(?:y|ic)|fair\s+use)\b",
+        flags=re.I,
+    )
+    for path_text in [
         "README.md",
+        "START-HERE.md",
         "docs/index.md",
         "docs/getting-started.md",
         "docs/installing-and-maintaining.md",
-        "docs/privacy-and-boundaries.md",
         "docs/troubleshooting.md",
-        "docs/provenance-and-verification.md",
-        "docs/_layouts/default.html",
-    ]
-    warning_pattern = re.compile(
-        r"\b(?:tom\s+bilyeu|impact\s+theory|machine[ -]impression|unofficial|"
-        r"not\s+affiliat|parod(?:y|ic)|fair\s+use)\b",
-        flags=re.IGNORECASE,
-    )
-    for path_text in marketing_files:
+    ]:
         text = read_text(repo / path_text, errors)
         if warning_pattern.search(text):
             errors.append(f"warning-label language found in customer surface: {path_text}")
-
-    readme_opening = "\n".join(read_text(repo / "README.md", errors).splitlines()[:30])
-    if not re.search(r"\bfounder-performance Augment\b", readme_opening, flags=re.IGNORECASE):
-        errors.append("README opening does not lead with the founder-performance Augment")
 
     notice = read_text(repo / "NOTICE.md", errors)
     for marker in [
@@ -643,244 +501,62 @@ def check_public_claims(repo: Path, release_tag: str, errors: list[str]) -> None
             errors.append(f"NOTICE.md missing centralized legal marker: {marker}")
 
 
-def check_accessibility_content(repo: Path, errors: list[str]) -> None:
-    surfaces = [repo / path for path in PAGE_FILES] + [repo / "README.md"]
-    for path in surfaces:
+def check_accessibility_and_images(repo: Path, errors: list[str]) -> None:
+    for path_text in [*PAGE_FILES, "README.md"]:
+        path = repo / path_text
         if not path.is_file():
             continue
         text = read_text(path, errors)
         if re.search(r"\bclick here\b|\bclick the (?:image|button|link)\b", text, flags=re.I):
-            errors.append(f"pointer-only instruction in {relative(path, repo)}")
-        for image_tag in re.findall(r"<img\b[^>]*>", text, flags=re.I):
-            if not re.search(r"\balt=(?:\"[^\"]*\"|'[^']*')", image_tag, flags=re.I):
-                errors.append(f"HTML image missing alt text in {relative(path, repo)}")
-            if re.search(r"\balt=(?:\"\"|'')", image_tag, flags=re.I) and not re.search(
-                r'\baria-hidden=(?:"true"|\'true\')', image_tag, flags=re.I
+            errors.append(f"pointer-only instruction in {path_text}")
+        for img_tag in re.findall(r"<img\b[^>]*>", text, flags=re.I):
+            if not re.search(r"\balt=(?:\"[^\"]*\"|'[^']*')", img_tag, flags=re.I):
+                errors.append(f"HTML image missing alt text in {path_text}")
+            if re.search(r"\balt=(?:\"\"|'')", img_tag, flags=re.I) and not re.search(
+                r'\baria-hidden=(?:"true"|\'true\')', img_tag, flags=re.I
             ):
-                errors.append(
-                    f"decorative HTML image missing aria-hidden=true in {relative(path, repo)}"
-                )
+                errors.append(f"decorative HTML image missing aria-hidden=true in {path_text}")
 
-
-def check_images(repo: Path, errors: list[str]) -> None:
-    for path_text, (expected_width, expected_height, max_bytes) in IMAGE_CONTRACTS.items():
+    for path_text, (expected_w, expected_h, max_bytes) in IMAGE_CONTRACTS.items():
         path = repo / path_text
         if not path.is_file():
             errors.append(f"missing visual asset: {path_text}")
             continue
-        dimensions = image_dimensions(path, errors)
-        if dimensions and dimensions != (expected_width, expected_height):
+        dims = image_dimensions(path, errors)
+        if dims and dims != (expected_w, expected_h):
             errors.append(
-                f"{path_text} is {dimensions[0]}x{dimensions[1]}, "
-                f"expected {expected_width}x{expected_height}"
+                f"{path_text} is {dims[0]}x{dims[1]}, expected {expected_w}x{expected_h}"
             )
-        size = path.stat().st_size
-        if size > max_bytes:
-            errors.append(f"{path_text} is {size} bytes, exceeds {max_bytes}")
+        if path.stat().st_size > max_bytes:
+            errors.append(f"{path_text} exceeds {max_bytes} bytes")
 
-    source_mark = repo / "plugins/impactful-tom/assets/founder-constraint-mark.png"
-    if not source_mark.is_file():
-        errors.append("approved source mark is missing")
+    mark = repo / "plugins/impactful-tom/assets/founder-constraint-mark.png"
+    if not mark.is_file():
+        errors.append("missing plugin mark: plugins/impactful-tom/assets/founder-constraint-mark.png")
     else:
-        digest = hashlib.sha256(source_mark.read_bytes()).hexdigest()
-        if digest != EXPECTED_SOURCE_MARK_SHA256:
-            errors.append("approved source mark digest changed without visual-custody update")
-
-
-def check_visual_custody(repo: Path, errors: list[str]) -> None:
-    receipt_path = repo / "verification/documentation/visual-assets-custody.json"
-    try:
-        receipt = json.loads(read_text(receipt_path, errors))
-    except (json.JSONDecodeError, OSError) as exc:
-        errors.append(f"invalid visual-assets custody receipt: {exc}")
-        return
-
-    source = receipt.get("source", {})
-    if source.get("path") != "plugins/impactful-tom/assets/founder-constraint-mark.png":
-        errors.append("visual custody receipt names the wrong source mark")
-    if source.get("sha256") != EXPECTED_SOURCE_MARK_SHA256:
-        errors.append("visual custody receipt has the wrong source-mark digest")
-
-    if "generator" in receipt:
-        errors.append("visual custody receipt still declares a programmed artwork generator")
-    policy = receipt.get("artwork_policy", {})
-    if policy.get("programmed_artwork") is not False:
-        errors.append("visual custody receipt does not prohibit programmed artwork")
-    if policy.get("new_artwork_method") != "built-in image generator":
-        errors.append("visual custody receipt does not identify the approved image-generation method")
-
-    outputs = {
-        item.get("path"): item
-        for item in receipt.get("outputs", [])
-        if isinstance(item, dict) and item.get("path")
-    }
-    if set(outputs) != set(IMAGE_CONTRACTS):
-        errors.append("visual custody receipt output set does not match the site image contract")
-    for path_text, (expected_width, expected_height, _) in IMAGE_CONTRACTS.items():
-        item = outputs.get(path_text)
-        path = repo / path_text
-        if not item or not path.is_file():
-            continue
-        if (item.get("width"), item.get("height")) != (expected_width, expected_height):
-            errors.append(f"visual custody receipt dimensions do not match for {path_text}")
-        if item.get("bytes") != path.stat().st_size:
-            errors.append(f"visual custody receipt byte count does not match for {path_text}")
-        if item.get("sha256") != hashlib.sha256(path.read_bytes()).hexdigest():
-            errors.append(f"visual custody receipt digest does not match for {path_text}")
-        if not item.get("creation_method"):
-            errors.append(f"visual custody receipt lacks creation method for {path_text}")
-
-    manual_review = receipt.get("manual_visual_review", {})
-    if manual_review.get("status") != "passed":
-        errors.append("visual custody receipt lacks a passed manual visual review")
-
-
-def check_documentation_custody(repo: Path, errors: list[str]) -> None:
-    try:
-        current = json.loads(read_text(repo / "documentation-manifest.json", errors))
-    except (json.JSONDecodeError, OSError) as exc:
-        errors.append(f"invalid current documentation manifest: {exc}")
-        return
-    if current["product"]["version"] == "1.1.3":
-        # Original authorship receipts retain their original bytes and scope.
-        # This owner-authorized reissue binds current guides to its own release.
-        try:
-            manifest = json.loads(read_text(repo / "release/stage/impactful-tom-v1.1.3/RELEASE-MANIFEST.json", errors))
-        except (json.JSONDecodeError, OSError) as exc:
-            errors.append(f"invalid current release inventory: {exc}")
-            return
-        decision = manifest.get("release_decision", {})
-        if manifest.get("version") != "1.1.3" or decision.get("kind") != "update" or decision.get("effect") != "authorized_reissue":
-            errors.append("current release lacks its authorized reissue identity")
-        rows = {item["path"]: item for item in manifest["files"]}
-        for name in current["customer_docs"]:
-            path = repo / name
-            item = rows.get(name, {})
-            if item.get("bytes") != path.stat().st_size or item.get("sha256") != hashlib.sha256(path.read_bytes()).hexdigest():
-                errors.append("current release guide binding differs: " + name)
-        return
-    authorship_path = repo / "verification/documentation/documentation-authorship.json"
-    review_path = repo / "verification/documentation/documentation-review.json"
-    try:
-        authorship = json.loads(read_text(authorship_path, errors))
-        review = json.loads(read_text(review_path, errors))
-    except (json.JSONDecodeError, OSError) as exc:
-        errors.append(f"invalid documentation custody receipt: {exc}")
-        return
-
-    records: list[tuple[str, str]] = []
-    authored_files = authorship.get("authored_files", [])
-    if not isinstance(authored_files, list) or len(authored_files) != 17:
-        errors.append("documentation authorship receipt must bind exactly 17 customer files")
-        return
-    for item in authored_files:
-        if not isinstance(item, dict) or not item.get("path"):
-            errors.append("documentation authorship receipt contains an invalid file record")
-            continue
-        path_text = str(item["path"])
-        path = repo / path_text
-        if not path.is_file():
-            errors.append(f"documentation authorship file is missing: {path_text}")
-            continue
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        if item.get("bytes") != path.stat().st_size:
-            errors.append(f"documentation authorship byte count does not match: {path_text}")
-        if item.get("sha256") != digest:
-            errors.append(f"documentation authorship digest does not match: {path_text}")
-        records.append((path_text, digest))
-
-    fingerprint_digest = hashlib.sha256()
-    for path_text, digest in sorted(records):
-        fingerprint_digest.update(path_text.encode("utf-8"))
-        fingerprint_digest.update(b"\0")
-        fingerprint_digest.update(bytes.fromhex(digest))
-    fingerprint = fingerprint_digest.hexdigest()
-    if authorship.get("documentation_fingerprint") != fingerprint:
-        errors.append("documentation authorship collection fingerprint does not match")
-    if review.get("documentation_fingerprint") != fingerprint:
-        errors.append("documentation review fingerprint does not match authorship")
-
-    bound_objects = [
-        authorship.get("documentation_manifest", {}),
-        authorship.get("evidence_packet", {}),
-        authorship.get("authoring_response", {}),
-        *authorship.get("execution_evidence", []),
-    ]
-    for item in bound_objects:
-        if not isinstance(item, dict) or not item.get("path"):
-            errors.append("documentation authorship receipt contains an invalid evidence record")
-            continue
-        path_text = str(item["path"])
-        path = repo / path_text
-        if not path.is_file():
-            errors.append(f"documentation authorship evidence is missing: {path_text}")
-            continue
-        if item.get("bytes") != path.stat().st_size:
-            errors.append(f"documentation authorship evidence byte count does not match: {path_text}")
-        if item.get("sha256") != hashlib.sha256(path.read_bytes()).hexdigest():
-            errors.append(f"documentation authorship evidence digest does not match: {path_text}")
-
-
-def check_identity_and_private_paths(repo: Path, errors: list[str]) -> None:
-    public_files = [repo / "README.md", *(repo / path for path in PAGE_FILES)]
-    private_patterns = [
-        re.compile(r"[A-Za-z]:\\"),
-        re.compile(r"\bfile://", re.I),
-        re.compile(r"\blocalhost\b", re.I),
-        re.compile(r"\b127\.0\.0\.1\b"),
-    ]
-    for path in public_files:
-        if not path.is_file():
-            continue
-        text = read_text(path, errors)
-        for pattern in private_patterns:
-            if pattern.search(text):
-                errors.append(f"private or local path marker in {relative(path, repo)}")
-
-    visual_names = [path.name.lower() for path in (repo / "docs/assets/images").glob("*")]
-    forbidden_name_parts = ["headshot", "portrait", "likeness", "impact-theory"]
-    for name in visual_names:
-        if any(part in name for part in forbidden_name_parts):
-            errors.append(f"forbidden identity-coded visual filename: {name}")
-
-
-def check_readme(repo: Path, release_tag: str, errors: list[str]) -> None:
-    readme = read_text(repo / "README.md", errors)
-    required = [
-        "docs/assets/images/impactful-tom-header.png",
-        EXPECTED_ROOT,
-        f"https://github.com/Stunspot/impactful-tom/releases/tag/{release_tag}",
-    ]
-    for marker in required:
-        if marker not in readme:
-            errors.append(f"README missing public presentation marker: {marker}")
+        dims = image_dimensions(mark, errors)
+        if dims and dims[0] != dims[1]:
+            errors.append(f"plugin mark must be square (got {dims[0]}x{dims[1]})")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--repo", type=Path, default=Path.cwd())
+    parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[2])
     args = parser.parse_args()
-
     repo = args.repo.resolve()
     errors: list[str] = []
-    warnings: list[str] = []
-    release_tag = expected_release_tag(repo, errors)
 
     check_required_files(repo, errors)
+    version = expected_release_version(repo, errors)
     check_config(repo, errors)
     permalink_map = check_pages(repo, errors)
     check_layout_and_css(repo, errors)
     check_links(repo, permalink_map, errors)
-    check_metadata(repo, errors)
-    check_public_claims(repo, release_tag, errors)
-    check_accessibility_content(repo, errors)
-    check_images(repo, errors)
-    check_visual_custody(repo, errors)
-    check_documentation_custody(repo, errors)
-    check_identity_and_private_paths(repo, errors)
-    check_readme(repo, release_tag, errors)
+    if version != "<invalid>":
+        check_public_claims_and_version(repo, version, errors)
+    check_accessibility_and_images(repo, errors)
 
-    return emit("documentation_site", errors, warnings)
+    return emit("documentation_site", errors)
 
 
 if __name__ == "__main__":

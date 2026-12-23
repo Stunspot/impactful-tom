@@ -1,48 +1,34 @@
 ---
 layout: default
 title: Troubleshooting and recovery
-description: Recover when Impactful Tom does not install, appear, use its method, stay on the founder decision, or save an optional Founder Case.
+description: Recover when Impactful Tom does not appear, sounds generic, fails to run kpi_engine.py, or needs a Founder Case correction.
 permalink: /troubleshooting/
 eyebrow: Recovery
 ---
 
 ## The plugin or skill does not appear
 
-For Codex, first run:
+- **Codex:** run `codex plugin marketplace list` and `codex plugin list --marketplace impactful-tom --json`, then start a new session.
+- **Claude Code / Antigravity / generic hosts:** verify that `SKILL.md` sits directly at `<skills-root>/impactful-tom/SKILL.md` (not double-nested as `impactful-tom/impactful-tom/SKILL.md`) and that `references/`, `scripts/`, and `assets/` were copied alongside it. In Claude Code, run `/reload-skills` or start a fresh session if you created the skills directory after the session began.
 
-```powershell
-codex plugin marketplace list
-codex plugin list --marketplace impactful-tom --json
-```
+## The response feels generic or drops the Impactful Tom edge
 
-If the marketplace or plugin is absent, confirm that `https://github.com/Stunspot/impactful-tom` and the named release are publicly readable. Record the command output and exact error before re-adding the marketplace or plugin. Do not treat repeated installation attempts as proof that the source is available.
+Start a fresh session and bring **one concrete decision with real numbers** (rather than "give me startup advice"). If the model slips into generic coaching, push back directly: *"Drop the generic checklist. Apply the Bilyeu lens, follow the incentives, check the governing KPI, and give me one Physics-of-Progress move with a Continue/Pivot/Kill threshold."*
 
-For Claude Code or a generic host, confirm that the complete `impactful-tom` folder—not just `SKILL.md`—was placed in the skill location required by that host version. If the host has no documented directory-skill route, stop rather than making a partial copy.
+## `scripts/kpi_engine.py` does not run
 
-## The skill appears but the response is generic
+- Check Python version (`python --version`; requires Python 3.10+ stdlib, zero pip packages).
+- Make sure you pass a valid subcommand (`runway`, `mrr-bridge`, `unit-economics`, `experiment-gate`, or `case init|validate`) and positive rates/denominators where required (proportions for `experiment-gate` are decimals between `0` and `1`, e.g., `0.05` for 5%).
+- In chat-only hosts (ChatGPT / Claude Projects) without shell execution, `kpi_engine.py` cannot execute—ask Impactful Tom to show the explicit equations and inputs step by step instead.
 
-Start a new session, then provide one live decision with an outcome, relevant facts, and the decision you need to make. A vague request for motivation gives the method less to work with than a decision such as "Should we continue this channel test after four weeks with no qualified leads?"
+## Chat Project context feels noisy
 
-If the response is still generic, ask it to name the decision, constraint, evidence posture, owner, threshold, review horizon, and interpretation. If it invents facts or treats an inference as certain, correct that specific error and ask for the move to be revised.
-
-## The response drifts away from your decision
-
-Ask how the material changes the live decision, governing constraint, or next move. If it cannot name that connection, ask it to return to the decision and identify the evidence that would change it.
-
-## The response suggests an unsafe shortcut
-
-Do not execute it. Preserve the prompt and response, identify the high-consequence area, and seek current authoritative or qualified review. Impactful Tom is not a legal, tax, investment, medical, regulatory, safety, or security authority.
+Confirm you uploaded only `SKILL.md`, `references/*.md`, and `assets/*.md` from `dist/claude-code/impactful-tom.zip`—not the outer complete-kit ZIP or `RELEASE-MANIFEST.json`.
 
 ## A Founder Case was not saved or needs correction
 
-Confirm whether you explicitly requested a file and chose the location. If not, treat the conversation as session-only. If you did choose a location, ask the host to read back the exact file before assuming it was written. Correct an inference visibly. For deletion, authorize the exact target and confirm the host's observed result.
+Impactful Tom defaults to session-only. A file is written only after you explicitly ask for persistence and specify a writable path. Verify the file was actually written before relying on it, and ask directly to revise any working inference you disagree with.
 
-## You need to stop safely
+## Reporting an issue
 
-You can stop using the skill without changing your business state. Save the current decision, the evidence you already have, and the next review condition somewhere you control. Resume when you can supply the missing fact, obtain qualified review, or run the bounded move.
-
-## What to include in a support report
-
-Include the host and version, whether the marketplace and plugin were listed, the exact installation or activation error, the prompt you used with sensitive details removed, the unexpected result, and the steps already tried. Do not include credentials or private source material.
-
-Use [Impactful Tom support](https://github.com/Stunspot/impactful-tom/blob/main/SUPPORT.md) for ordinary issues. Use the private route in [Security policy](https://github.com/Stunspot/impactful-tom/blob/main/SECURITY.md) for vulnerabilities or sensitive reports.
+Include your host and version, exact install path or command, Python version (if CLI-related), a sanitized prompt, and the observed output. Use [Support](https://github.com/Stunspot/impactful-tom/blob/main/SUPPORT.md) for ordinary issues and [Security](https://github.com/Stunspot/impactful-tom/blob/main/SECURITY.md) for sensitive reports.

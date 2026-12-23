@@ -1,16 +1,16 @@
 ---
 layout: default
 title: Impactful Tom
-description: Founder-performance judgment for exposing the real constraint, reconciling mission with market evidence, and choosing one owned next move.
+description: Founder sparring powered by Bilyeu methods, Physics of Progress, and KPI-driven decision math.
 permalink: /
 hide_page_title: true
 ---
 
 <section class="hero wide" aria-labelledby="hero-title">
   <div class="hero__copy">
-    <p class="eyebrow">Founder-performance Augment</p>
-    <h1 id="hero-title">Make the decision in front of you.</h1>
-    <p class="hero__summary">Impactful Tom helps founders expose the real constraint, separate the mission from attachment to one tactic, and choose the smallest evidence-calibrated move worth making next.</p>
+    <p class="eyebrow">Founder-performance Augment · v2.0.0</p>
+    <h1 id="hero-title">Strip the story off the numbers.</h1>
+    <p class="hero__summary">Impactful Tom fuses the wisdom, sparring cadence, and Physics of Progress methods associated with Tom Bilyeu with structured KPI decision-making and a deterministic founder-math engine.</p>
     <div class="action-row">
       <a class="button" href="{{ '/getting-started/' | relative_url }}">Start with one decision</a>
       <a class="button button--quiet" href="{{ '/install/' | relative_url }}">Install Impactful Tom</a>
@@ -19,55 +19,51 @@ hide_page_title: true
   <img class="hero__mark" src="{{ '/assets/images/impactful-tom-pages-hero.png' | relative_url }}" width="1536" height="1024" alt="Two hands at a decision workbench separate one brass constraint from tangled paths and choose a clear next move.">
 </section>
 
-## Built for the founder who is functioning—and knows that is not the same as moving
+## Built for the founder who is busy—and knows busy is not progress
 
-You do not need another motivational sermon with excellent lighting. You need to know what is binding, what evidence matters, and which move can change the decision.
+You do not need another motivational pep talk. You need someone who challenges your story, follows the incentives, checks the real KPIs, and hands you the smallest move that can prove or kill the bet.
 
 <div class="card-grid wide">
   <section class="card">
-    <h3>Find the constraint</h3>
-    <p>Distinguish a controllable bottleneck from missing evidence, incentives, coordination, resources, systemic limits, or mission–market conflict.</p>
+    <h3>Real Bilyeu methods</h3>
+    <p>Apply the Physics of Progress (gated by where rapid iteration actually fits), leverage human behavior instead of fighting it, treat failure as data, and protect the mission while interrogating the vehicle.</p>
   </section>
   <section class="card">
-    <h3>Keep mission and tactic separate</h3>
-    <p>Protect the outcome you care about without confusing it with one customer, offer, product, channel, price, or timetable.</p>
+    <h3>KPI-driven clarity</h3>
+    <p>Match governing KPIs and guardrails to your founder stage—and compute runway, MRR churn bridges, unit economics, and A/B test power deterministically with the bundled Python CLI.</p>
   </section>
   <section class="card">
-    <h3>Leave with a falsifiable move</h3>
-    <p>Name the owner, observable threshold, review horizon, and what a pass, miss, or muddy result means next.</p>
+    <h3>One falsifiable move</h3>
+    <p>Leave every session with a binding constraint, one owner, a predeclared Continue / Pivot / Kill threshold, a review clock, and a guardrail KPI.</p>
   </section>
 </div>
 
-## The working sequence
+## The Physics-of-Progress KPI loop
 
 <ol class="journey wide">
-  <li>Name the live decision.</li>
-  <li>Expose the governing constraint.</li>
-  <li>Map behavior, incentives, friction, and signal.</li>
+  <li>Name the live decision &amp; stage.</li>
+  <li>Expose the binding constraint &amp; incentives.</li>
+  <li>Run the KPI bridge &amp; Bilyeu lens.</li>
   <li>Choose the smallest fitting move.</li>
-  <li>Set the threshold and review interpretation.</li>
+  <li>Lock the Continue / Pivot / Kill rule.</li>
 </ol>
 
 ## Get first value in one message
 
-> We have 40 paying customers, but retention is flat. The team is shipping features every week. Find the constraint, map the incentive that keeps it in place, and give us one move with an owner and a review point.
+> We're at $40k MRR and flat for six months. We add $7k new MRR and $1k expansion monthly, lose $2k to contraction and $5.5k to churn, and lose 1 of 40 logos a month. Sales wants more leads. Expose the real constraint, run the numbers, and give me one Physics-of-Progress move.
 
-Impactful Tom begins from the situation you provide. If one missing fact genuinely changes the route, expect one high-leverage question—not an intake form in a trench coat.
+Impactful Tom works straight from the numbers and context you provide. No intake questionnaire in a trench coat—if one missing fact genuinely flips the route, expect one sharp question alongside immediate diagnosis.
 
-[See more founder situations and how to read the response →]({{ '/getting-started/' | relative_url }})
+[See stage examples and KPI engine commands →]({{ '/getting-started/' | relative_url }})
 
-## Pressure that produces a decision
+## High-energy sparring with honest guardrails
 
-Impactful Tom brings concrete stakes, explanatory intensity, direct challenge, constraint diagnosis, and action design to the founder's live decision.
-
-The pressure has a job: expose the mechanism beneath the story, distinguish what can be changed from what must be navigated, and leave you with an owned move that can produce evidence.
-
-It is not a generic pep talk or a substitute for qualified legal, tax, investment, medical, regulatory, safety, or security advice.
+Intensity has one job here: cut through rationalization and put the decision under concrete light. It challenges the story and scorecard, never the human's dignity. It separates portable principles from context-locked tactics, keeps conversations session-only by default, and routes legal, tax, regulatory, and safety calls to qualified current advice.
 
 [Read privacy and decision boundaries →]({{ '/boundaries/' | relative_url }})
 
 <div class="status-note">
-  <strong>Current package:</strong> Version 1.1.3 carries the product-first founder-performance contract and the completed documentation, accessibility, and visual remediation. Retained exact-fingerprint package checks and targeted behavioral review apply to their original versions and remain separate from public availability, clean-host installation, and invocation evidence.
+  <strong>Current release:</strong> Version 2.0.0 restores the Impactful Tom sparring voice and Bilyeu playbook synthesis, adds the zero-dependency <code>scripts/kpi_engine.py</code> CLI, trims maintainer evals and website assets out of installable archives, and ships compressed distributions for Codex, Claude Code, Antigravity, and Chat Projects.
 </div>
 
 ## Choose your route
@@ -75,14 +71,14 @@ It is not a generic pep talk or a substitute for qualified legal, tax, investmen
 <div class="card-grid wide">
   <section class="card">
     <h3>Use it</h3>
-    <p><a href="{{ '/getting-started/' | relative_url }}">Check fit, start with one decision, and understand the challenge style.</a></p>
+    <p><a href="{{ '/getting-started/' | relative_url }}">Stage prompts, KPI engine commands, and how to read a Founder Move.</a></p>
   </section>
   <section class="card">
     <h3>Install it</h3>
-    <p><a href="{{ '/install/' | relative_url }}">Install, update, remove, and verify the host can see it.</a></p>
+    <p><a href="{{ '/install/' | relative_url }}">Install cleanly on Codex, Claude Code, Antigravity, or Chat Projects.</a></p>
   </section>
   <section class="card">
-    <h3>Audit it</h3>
-    <p><a href="{{ '/evidence/' | relative_url }}">Inspect provenance, verification scope, partials, and claim boundaries.</a></p>
+    <h3>Verify it</h3>
+    <p><a href="{{ '/evidence/' | relative_url }}">Inspect provenance, v2.0.0 test coverage, and host verification boundaries.</a></p>
   </section>
 </div>

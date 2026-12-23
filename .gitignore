@@ -10,6 +10,9 @@ venv/
 release/stage/
 release/tmp/
 release/assets/**/*.zip
+delivery-v*/
+delivery-sidecars/
+development/evidence/ESTATE-REPAIR-20261009/pre-delivery-release/
 
 # Preserve exploratory/local verification runs outside public repository custody.
 verification/behavioral-results/codex-cli-plateau/

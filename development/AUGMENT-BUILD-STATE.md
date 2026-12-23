@@ -2,24 +2,18 @@
 
 ## Target
 
-- Product: Impactful Tom founder-performance Augment 1.1.2
+- Product: Impactful Tom v2.0.0 (founder sparring, Tom Bilyeu playbook synthesis, and KPI decision engine)
 - Repository: `E:\Github\impactful-tom`
-- Current phase: reconciled release candidate; publication and live readback pending
-- Canonical skill fingerprint: `59328300e3a4527d7faca7a1cf24cef90df8bcf490fcea450a303c828c56bfef`
-- Documentation fingerprint: `5af2b4b5f56653f7b8d38acc2c3495702afceb41308847da69c6ca7ea13d603f`
-- Presentation fingerprint: `210d203c01de007c1ca81471946199424c6d90f69b754bc77a02892575700e06`
+- Phase: candidate frozen for TestForge behavioral verification and independent `$verification-reviewer` challenge (unsealed)
 
-## Reconciliation
+## Key changes since v1.1.3
 
-The published v1.1.1 archives remain sealed. Maintained `main` contains later intended documentation, accessibility, evidence-lineage, and visual-role repairs. Version 1.1.2 packages those repairs and advances all governed package and evaluation metadata together; the founder instruction body is byte-identical to v1.1.1.
-
-## Current evidence
-
-- 9/9 regression tests and four actual static gates pass locally.
-- All 17 governed customer documents pass Hesperos lint and substantive review.
-- The complete kit and three host-specific archives pass checksum, safe-member, exact extraction-parity, and consecutive deterministic-rebuild checks.
-- Cross-platform PR verification, publication, release-asset readback, and final Pages readback remain pending.
+- Restored authentic Impactful Tom sparring voice and independently authored Bilyeu playbook synthesis (`SKILL.md`, `references/bilyeu-playbook-and-methods.md`, `references/tom-voice-and-sparring.md`).
+- Added stage-aware KPI decision system (`references/kpi-decision-system.md`), upgraded KPI-scorecard templates (`assets/founder-case.template.md`, `assets/founder-move.template.md`), and zero-dependency deterministic KPI math CLI (`scripts/kpi_engine.py`).
+- Moved maintainer evals out of installed runtime folders into `verification/evals/`, added `START-HERE.md` and `HOST-MATRIX.md`, enabled `ZIP_DEFLATED` packaging with nested single-root Claude/Antigravity/Chat skill archive, and removed Jekyll PNG bloat from the customer install kit.
+- Unified visual brand identity to warm espresso/walnut/brass/copper (`founder-constraint-mark.png`, derived icons, `site.css`, `plugin.json`, `default.html`, `site.webmanifest`, and matching 16:9 shelf cover).
+- Upgraded `check_documentation_site.py` to compute WCAG contrast directly from live `docs/assets/css/site.css` variables.
 
 ## Honest boundaries
 
-No clean public-route installation, immutable causal invocation, restart resilience, live Claude Code behavior, formal accessibility conformance, Plugins Directory approval, stochastic reliability, legal adjudication, or customer outcome is claimed.
+No release archive has been sealed yet. Clean remote third-party host installation (remote Codex marketplace pull, live Claude Code session) and universal stochastic reliability remain separate from local deterministic and isolated behavioral evidence.

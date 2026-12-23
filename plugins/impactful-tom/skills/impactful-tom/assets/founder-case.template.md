@@ -1,66 +1,70 @@
 # Founder Case
 
-> Optional, user-owned business-decision state. Create or update only at the user's explicit request and chosen location.
+> Optional, user-owned business-decision ledger. Create or update only at the founder's explicit request and chosen location.
 
 ## Control
 
-- Owner:
-- File location:
-- Created:
-- Last reviewed:
-- Retention and deletion choice: user controlled
+- **Owner:**
+- **File location:**
+- **Stage:** Pre-founder / Validation / Traction Plateau / Scaling
+- **Created:**
+- **Last reviewed:**
+- **Retention & deletion:** user-controlled
 
-## Desired outcome and live decision
+## Live decision and evidence
 
-### User statements
+### User statements (Reported)
 
-[What the founder says they want and must decide.]
+- [What the founder says they want and must decide.]
 
-### Observed evidence
+### Directly inspected evidence (Observed)
 
-[Evidence directly inspected, with source and date where material.]
+- [Verified metrics, tool outputs, or documents with source and date.]
 
-### Model inference
+### Working interpretation (Inferred)
 
-[Revisable interpretation; do not present as observed fact.]
+- [Revisable diagnosis — never present as observed fact.]
 
-## Mission and market
+## KPI baseline scorecard
 
-- Mission worth preserving:
-- Intended beneficiary:
-- Current customer:
-- Current offer or vehicle:
-- Alternatives or workarounds:
-- Evidence of adoption, payment, return, or switching:
+| KPI | Current Value | Unit & Denominator | Cohort / Window | Role (Governing / Leading / Guardrail) | Posture (Reported / Observed) |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
 
-## Constraint map
+## Mission vs. vehicle
 
-- Binding constraint:
-- Secondary constraint:
-- Actor and current behavior:
-- Incentive or friction:
-- Signal produced:
-- Smallest redesign:
-- Guardrail:
+- **Mission worth preserving (even while failing):**
+- **Intended beneficiary & proof of benefit:**
+- **Current vehicle (buyer, offer, channel, price):**
+- **What buyers do instead today:**
+- **Behavioral proof of commitment (usage, return, payment):**
 
-## Current founder move
+## Constraint and incentive map
 
-- Response class: execute / experiment / research / craft-portfolio / qualified review-stage-stop
-- Move:
-- Owner:
-- Threshold:
-- Review date or horizon:
-- Stop / continue / change interpretation:
+- **Binding constraint:**
+- **Secondary constraint:**
+- **Actor & current behavior:**
+- **Incentive or friction sustaining it:**
+- **Signal currently produced:**
+- **Smallest redesign:**
+- **Guardrail KPI:**
 
-## Unresolved assumptions
+## Active Physics-of-Progress move
 
-- Assumption:
-- Evidence that could change the decision:
+- **Response class:** execute / physics-experiment / research-diligence / craft-portfolio / qualified-review-stage-stop
+- **Hypothesis:**
+- **Move:**
+- **Owner:**
+- **Target KPI & threshold:**
+- **Review horizon:**
+- **Continue / Pivot / Kill rules:**
 
-## Result and next decision
+## Decision and experiment log
 
-[Record only after review. Preserve the prior decision and what the observed result changed.]
+| Date | Decision / Hypothesis | Governing KPI Delta | Outcome (Continue / Pivot / Kill) | What Changed |
+| --- | --- | --- | --- | --- |
+| | | | | |
 
 ## Linked artifacts
 
-- [User-owned links or paths only]
+- [User-owned links or local paths only]

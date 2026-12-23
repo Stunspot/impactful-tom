@@ -1,0 +1,4 @@
+5c8d1917d724e1d9e837616b01f13b5585c74437e48a0fd65779fbeb0b6d0d05  impactful-tom-v2.0.0-claude-code-generic-skill.zip
+ce962ae898d16ad499b864012fa16deecd2c420c5d23fa805ff0b5c3fcb3f173  impactful-tom-v2.0.0-codex-plugin.zip
+bb1d616b1958790745cb4f018b4dd4bfe634205bdd74c0614ed37e08cfaa498c  impactful-tom-v2.0.0-standalone-skill.zip
+8f74a8dca17647c68cdb577370c174077440acfa7612835088c153745991884e  impactful-tom-v2.0.0.zip

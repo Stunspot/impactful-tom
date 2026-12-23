@@ -1,7 +1,8 @@
 {
   "name": "impactful-tom",
-  "version": "1.1.3",
+  "version": "2.0.0",
   "entry_points": {
-    "operator": "SKILL.md"
+    "operator": "SKILL.md",
+    "kpi_engine": "scripts/kpi_engine.py"
   }
 }

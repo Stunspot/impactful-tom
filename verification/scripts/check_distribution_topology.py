@@ -1,4 +1,4 @@
-"""Validate Codex plugin closure and a portable Claude/generic skill copy."""
+"""Validate Codex plugin closure, script closure, and portable Claude/generic skill parity."""
 
 from __future__ import annotations
 
@@ -10,8 +10,14 @@ from _static_check import default_repo, emit, read_json, read_text, relative, te
 
 
 SKILL_NAME = "impactful-tom"
-REFERENCE_PATTERN = re.compile(r"(?<![\w.-])((?:references|assets)/[A-Za-z0-9][A-Za-z0-9._/-]*)")
-SEMVER_PATTERN = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$")
+RESOURCE_PATTERN = re.compile(
+    r"(?<![\w.-])((?:references|assets|scripts)/[A-Za-z0-9][A-Za-z0-9._/-]*)"
+)
+SEMVER_PATTERN = re.compile(
+    r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
+    r"(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?"
+    r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$"
+)
 
 
 def parse_frontmatter(skill_path: Path, errors: list[str]) -> dict[str, str]:
@@ -30,7 +36,7 @@ def parse_frontmatter(skill_path: Path, errors: list[str]) -> dict[str, str]:
         if ":" not in line:
             continue
         key, value = line.split(":", 1)
-        values[key.strip()] = value.strip().strip('"\'')
+        values[key.strip()] = value.strip().strip("\"'")
     if values.get("name") != SKILL_NAME:
         errors.append(f"SKILL frontmatter name must be '{SKILL_NAME}'")
     description = values.get("description", "")
@@ -39,34 +45,44 @@ def parse_frontmatter(skill_path: Path, errors: list[str]) -> dict[str, str]:
     return values
 
 
-def validate_references(skill_root: Path, errors: list[str]) -> None:
+def validate_resources(skill_root: Path, errors: list[str]) -> None:
     for path in text_files(skill_root):
+        if "__pycache__" in path.relative_to(skill_root).parts:
+            continue
         content = read_text(path, errors)
-        for raw_path in REFERENCE_PATTERN.findall(content):
+        for raw_path in RESOURCE_PATTERN.findall(content):
             candidate = (skill_root / raw_path).resolve()
             try:
                 candidate.relative_to(skill_root.resolve())
             except ValueError:
-                errors.append(f"reference escapes skill root in {relative(path, skill_root)}: {raw_path}")
+                errors.append(
+                    f"reference escapes skill root in {relative(path, skill_root)}: {raw_path}"
+                )
                 continue
             if not candidate.exists():
-                errors.append(f"missing runtime resource in {relative(path, skill_root)}: {raw_path}")
+                errors.append(
+                    f"missing runtime resource in {relative(path, skill_root)}: {raw_path}"
+                )
 
 
-def validate_openai_yaml(path: Path, errors: list[str]) -> None:
+def validate_openai_yaml(path: Path, expected_description: str, errors: list[str]) -> None:
     content = read_text(path, errors)
     for key in ("display_name", "short_description", "default_prompt"):
         if not re.search(rf"^\s*{key}:\s*['\"].+['\"]\s*$", content, flags=re.MULTILINE):
             errors.append(f"agents/openai.yaml lacks a quoted {key}")
     if "$impactful-tom" not in content:
         errors.append("agents/openai.yaml default prompt does not invoke $impactful-tom")
+    match = re.search(r"^\s*short_description:\s*['\"](.+)['\"]\s*$", content, flags=re.MULTILINE)
+    if match and expected_description and match.group(1) != expected_description:
+        errors.append("agents/openai.yaml short_description must match SKILL.md description")
 
 
 def portable_files(root: Path) -> dict[str, bytes]:
     files: dict[str, bytes] = {}
     for path in sorted(root.rglob("*")):
-        if path.is_file() and "agents" not in path.relative_to(root).parts:
-            files[path.relative_to(root).as_posix()] = path.read_bytes()
+        rel = path.relative_to(root)
+        if path.is_file() and "agents" not in rel.parts and "__pycache__" not in rel.parts:
+            files[rel.as_posix()] = path.read_bytes()
     return files
 
 
@@ -77,6 +93,8 @@ def validate_claude_copy(canonical: Path, claude_root: Path, errors: list[str]) 
     if not (claude_root / "SKILL.md").is_file():
         errors.append(f"Claude/generic skill lacks SKILL.md: {claude_root}")
         return
+    if (claude_root / "evals").exists():
+        errors.append("Claude/generic runtime skill directory must not bundle maintainer evals/")
     expected = portable_files(canonical)
     actual = portable_files(claude_root)
     missing = sorted(set(expected) - set(actual))
@@ -90,12 +108,12 @@ def validate_claude_copy(canonical: Path, claude_root: Path, errors: list[str]) 
         errors.append(f"Claude/generic skill differs from canonical files: {', '.join(changed)}")
 
 
-def validate_versioned_manifest(path: Path, version_key: str, label: str, expected_version: str, errors: list[str]) -> None:
+def validate_versioned_manifest(
+    path: Path, version_key: str, label: str, expected_version: str, errors: list[str]
+) -> None:
     manifest = read_json(path, errors, label)
     if manifest.get(version_key) != expected_version:
-        errors.append(
-            f"{label} {version_key} must match plugin version {expected_version}"
-        )
+        errors.append(f"{label} {version_key} must match plugin version {expected_version}")
 
 
 def main() -> int:
@@ -108,9 +126,16 @@ def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
 
-    marketplace = read_json(repo / ".agents" / "plugins" / "marketplace.json", errors, "marketplace manifest")
-    entries = marketplace.get("plugins", []) if isinstance(marketplace.get("plugins", []), list) else []
-    entry = next((item for item in entries if isinstance(item, dict) and item.get("name") == SKILL_NAME), None)
+    marketplace = read_json(
+        repo / ".agents" / "plugins" / "marketplace.json", errors, "marketplace manifest"
+    )
+    entries = (
+        marketplace.get("plugins", []) if isinstance(marketplace.get("plugins", []), list) else []
+    )
+    entry = next(
+        (item for item in entries if isinstance(item, dict) and item.get("name") == SKILL_NAME),
+        None,
+    )
     if entry is None:
         errors.append("marketplace manifest lacks impactful-tom plugin entry")
     else:
@@ -134,20 +159,35 @@ def main() -> int:
 
     skill_root = plugin_root / "skills" / SKILL_NAME
     skill_path = skill_root / "SKILL.md"
+    fm: dict[str, str] = {}
     if not skill_path.is_file():
         errors.append(f"missing canonical SKILL.md: {skill_path}")
     else:
-        parse_frontmatter(skill_path, errors)
-        validate_references(skill_root, errors)
+        fm = parse_frontmatter(skill_path, errors)
+        validate_resources(skill_root, errors)
+
+    if (skill_root / "evals").exists():
+        errors.append(
+            "canonical runtime skill directory must not bundle maintainer evals/ (keep in verification/evals/)"
+        )
+
     openai_yaml = skill_root / "agents" / "openai.yaml"
     if not openai_yaml.is_file():
         errors.append(f"missing Codex interface file: {openai_yaml}")
     else:
-        validate_openai_yaml(openai_yaml, errors)
-    for directory in ("references", "assets", "evals"):
+        validate_openai_yaml(openai_yaml, fm.get("description", ""), errors)
+
+    plugin_short = plugin.get("interface", {}).get("shortDescription", "")
+    if fm.get("description") and plugin_short != fm["description"]:
+        errors.append("plugin.json interface.shortDescription must match SKILL.md description")
+
+    for directory in ("references", "assets", "scripts"):
         path = skill_root / directory
         if not path.is_dir() or not any(path.iterdir()):
             errors.append(f"required runtime directory is missing or empty: {path}")
+
+    if not (skill_root / "scripts" / "kpi_engine.py").is_file():
+        errors.append("missing deterministic KPI engine script: scripts/kpi_engine.py")
 
     validate_versioned_manifest(
         skill_root / "package-manifest.yaml",
@@ -156,13 +196,16 @@ def main() -> int:
         plugin_version,
         errors,
     )
-    validate_versioned_manifest(
-        skill_root / "evals" / "eval-manifest.yaml",
-        "package_version",
-        "canonical eval manifest",
-        plugin_version,
-        errors,
-    )
+
+    eval_manifest = repo / "verification" / "evals" / "eval-manifest.yaml"
+    if eval_manifest.is_file():
+        validate_versioned_manifest(
+            eval_manifest,
+            "package_version",
+            "verification eval manifest",
+            plugin_version,
+            errors,
+        )
 
     if args.claude_root:
         claude_root = args.claude_root.resolve()
@@ -174,17 +217,12 @@ def main() -> int:
             plugin_version,
             errors,
         )
-        validate_versioned_manifest(
-            claude_root / "evals" / "eval-manifest.yaml",
-            "package_version",
-            "Claude/generic eval manifest",
-            plugin_version,
-            errors,
-        )
     elif args.require_claude:
         errors.append("--require-claude needs an explicit --claude-root")
     else:
-        warnings.append("Claude/generic distribution not checked; rerun with --claude-root and --require-claude")
+        warnings.append(
+            "Claude/generic distribution not checked; rerun with --claude-root and --require-claude"
+        )
     return emit("distribution_topology", errors, warnings)
 
 

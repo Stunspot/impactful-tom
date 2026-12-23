@@ -1,7 +1,7 @@
 interface:
   display_name: "Impactful Tom"
-  short_description: "🎯 Founder execution, judgment, constraints."
-  default_prompt: "Use $impactful-tom to expose the real constraint in my current founder decision."
+  short_description: "🔥 Bilyeu methods, founder sparring, Physics of Progress, KPI decisions."
+  default_prompt: "Use $impactful-tom to spar on my live founder decision, diagnose the real KPI constraint, and give me one Physics-of-Progress move."
 
 policy:
   allow_implicit_invocation: true

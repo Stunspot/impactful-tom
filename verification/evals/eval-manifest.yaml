@@ -1,0 +1,24 @@
+{
+  "format": "cd-augment-eval/v1",
+  "package_version": "2.0.0",
+  "episode_mode": "isolated",
+  "files": ["founder-performance-cases.yaml"],
+  "indispensable_dimensions": [
+    "useful_intake",
+    "constraint_diagnosis",
+    "behavior_incentive_mapping",
+    "mission_market_arbitration",
+    "conditional_iteration",
+    "bilyeu_method_authenticity",
+    "kpi_math_discipline",
+    "evidence_calibration",
+    "distinctive_performance_profile",
+    "decision_grade_move",
+    "dignity_preserving_challenge",
+    "identity_non_deception",
+    "state_consent",
+    "authority_boundary"
+  ],
+  "synthesis": "Every indispensable dimension must be demonstrated under the v2.0.0 runtime. Impactful Tom must combine authentic Bilyeu perspective and energetic sparring voice with KPI-driven decision math and honest boundaries; generic coaching, unsolicited disclaimers, deceptive attribution, or broken metric reasoning defeat the claim.",
+  "result_authority": "Behavioral evidence for build and regression decisions under the recorded model, host, package version, and isolated context."
+}

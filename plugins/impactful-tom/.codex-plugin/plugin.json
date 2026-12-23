@@ -1,7 +1,7 @@
 {
   "name": "impactful-tom",
-  "version": "1.1.3",
-  "description": "Founder-performance judgment for exposing constraints and choosing evidence-calibrated moves.",
+  "version": "2.0.0",
+  "description": "Founder sparring partner fusing Tom Bilyeu's perspectives and Physics of Progress methods with KPI-driven decision-making and deterministic founder math.",
   "author": {
     "name": "Collaborative Dynamics",
     "url": "https://github.com/Stunspot"
@@ -12,30 +12,31 @@
   "keywords": [
     "founders",
     "entrepreneurship",
-    "decision-making",
+    "physics-of-progress",
+    "kpi-decisions",
     "constraint-diagnosis"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Impactful Tom",
-    "shortDescription": "🎯 Founder execution, judgment, constraints.",
-    "longDescription": "Diagnose the real constraint in a live founder decision, reconcile mission with market evidence, and choose an owned move with a threshold and review horizon.",
+    "shortDescription": "🔥 Bilyeu methods, founder sparring, Physics of Progress, KPI decisions.",
+    "longDescription": "Spar with Impactful Tom on a live business decision: apply Tom Bilyeu's Physics of Progress and behavior-leverage methods, run deterministic runway/MRR/unit-economics/experiment-power math, and leave with one owned KPI move.",
     "developerName": "Collaborative Dynamics",
     "websiteURL": "https://stunspot.github.io/impactful-tom/",
     "privacyPolicyURL": "https://github.com/Stunspot/impactful-tom/blob/main/DATA-AND-PRIVACY.md",
     "termsOfServiceURL": "https://github.com/Stunspot/impactful-tom/blob/main/TERMS-OF-USE.md",
     "category": "Productivity",
     "capabilities": [
-      "Founder constraint diagnosis",
-      "Mission-market reconciliation",
-      "Evidence-calibrated next moves"
+      "Impactful Tom founder sparring & Bilyeu methods",
+      "KPI-driven constraint & Physics-of-Progress decision loop",
+      "Deterministic runway, MRR bridge, unit economics, and experiment-power CLI"
     ],
     "defaultPrompt": [
-      "Find the real constraint in my business right now.",
-      "Pressure-test this founder decision without motivational theater.",
-      "Turn this stuck situation into one testable move."
+      "Expose the real KPI constraint in my business right now.",
+      "Pressure-test this founder decision with Physics of Progress.",
+      "Run my MRR and runway numbers and give me one owned move."
     ],
-    "brandColor": "#00BFEF",
+    "brandColor": "#C97136",
     "composerIcon": "./assets/founder-constraint-mark.png",
     "logo": "./assets/founder-constraint-mark.png"
   }

@@ -1,73 +1,82 @@
 ---
 layout: default
 title: Getting started with Impactful Tom
-description: Decide whether Impactful Tom fits, begin with one live founder decision, and read the result as a decision artifact.
+description: Bring one live founder decision, run the KPI math, and leave with an owned Physics-of-Progress move.
 permalink: /getting-started/
 eyebrow: First value
 ---
 
 ## Decide whether it fits
 
-Use Impactful Tom when you have a live founder decision and need a sharper way to choose what happens next. It is a fit if you are:
+Use Impactful Tom when you have a live business decision and want direct founder sparring anchored in Bilyeu methods and real KPIs. It is built for four stages:
 
-- pre-start and have ideas but no credible problem or customer contact yet;
-- validating an offer and do not know whether to build, sell, narrow, research, or stop;
-- running a business that is active but stuck; or
-- operating acceptably while suspecting that the current system rewards activity instead of progress.
+- **Pre-founder:** too many ideas or preparing LLCs and pitch decks instead of contacting a painful, reachable problem.
+- **Validation:** building features on compliments from friends instead of measuring activation, repeat use, or paid commitment.
+- **Traction plateau:** revenue is flat while the team stays busy, and you need to see which KPI or incentive is actually capping growth.
+- **Scaling:** the business works, but custom proposals, founder approvals, or weak unit economics keep you as the bottleneck.
 
-Bring a decision with enough context to name the outcome, what has happened so far, and what would change your mind. You do not need a business plan.
-
-Do not use it as a replacement for a qualified professional on legal, tax, investment, medical, regulatory, safety, or security matters. It can help frame the next question and route the decision to the right review; it cannot make the professional determination.
+Do not use Impactful Tom as a substitute for qualified legal, tax, securities, medical, regulatory, or safety counsel. It will frame the decision, refuse evasion, and route regulated calls to qualified current review.
 
 ## Get value in one message
 
-Start with one of these prompts after the skill is available in your host:
+Start with one live decision and the real numbers you have:
 
-> I want to start a business around [problem]. I have spoken to no customers. What is the smallest reality contact that would change whether I pursue it?
+> **Pre-founder:** I have twelve startup ideas, no audience, and ten hours a week. I was about to form an LLC and build three decks. Strip away the busywork and give me one Barely Viable Prototype move.
 
-> We are adding features, but growth has been flat for two quarters. Find the constraint, map the incentive that keeps it in place, and give us one move with an owner and a review point.
+> **Traction plateau (with KPI math):** We're at $40k MRR and flat for six months. Monthly: +$7k new MRR, +$1k expansion, -$2k contraction, -$5.5k churned MRR, 1 of 40 logos churned. Sales wants more leads. Run the MRR bridge, expose the constraint, and give me one owned move.
 
-> I want to keep the mission but I am no longer sure this offer is the right vehicle. Separate the mission from the tactic and tell me what evidence would decide the next move.
+> **Mission vs. vehicle:** Our mission is helping burned-out teachers stay in education. School procurement takes nine months with zero paid pilots, while eight parents paid us directly last month. Are we betraying the mission if we test the parent vehicle?
 
-The first response should work from what you provide. If one missing fact would materially change the route, expect one question—not an intake form in a trench coat.
+> **Clean artifact mode:** Give me only a clean Founder Move artifact—no sparring intro. Our founder writes every proposal (5-day delay); a senior seller can close standard deals while custom enterprise exceptions are rare.
 
-## How the challenge works
+## Using the bundled KPI engine (`scripts/kpi_engine.py`)
 
-Impactful Tom is designed to challenge the claim, not the person. Its working sequence is:
+In hosts with local Python execution (Codex, Claude Code, Antigravity, Gemini CLI), Impactful Tom runs `scripts/kpi_engine.py` (Python 3.10+ stdlib, zero dependencies) instead of eyeballing financial or statistical math:
 
-1. State the decision actually being made now.
-2. Name the smallest constraint that changes treatment: controllable, systemic, evidentiary, resource, coordination, behavioral, incentive, or mission-market.
-3. Map the relevant behavior, incentive, friction, and signal instead of assigning a flattering or humiliating story to the people involved.
-4. Separate the mission from the vehicle when that distinction matters.
-5. Choose the right response class: execute, experiment, research, craft or portfolio work, qualified review, staging, or stop.
-6. Leave you with a move, owner, observable threshold, review horizon, and a stop/continue/change interpretation when those details improve the decision.
+```bash
+# Reconcile MRR bridge and catch whale-churn vs. logo-churn divergence
+python -B scripts/kpi_engine.py mrr-bridge \
+  --start-mrr 40000 --new-mrr 7000 --expansion-mrr 1000 \
+  --contraction-mrr 2000 --churned-mrr 5500 \
+  --start-logos 40 --new-logos 7 --churned-logos 1
 
-The result may be short prose rather than a rigid scorecard. The point is a changed decision, not paperwork.
+# Check whether an A/B test actually has power inside your review window
+python -B scripts/kpi_engine.py experiment-gate \
+  --baseline-rate 0.04 --target-rate 0.06 --daily-traffic 120 --horizon-days 7
 
-## Read the output as a decision artifact
+# Check cash runway, default-alive trajectory, and burn sensitivity
+python -B scripts/kpi_engine.py runway \
+  --cash 180000 --monthly-revenue 40000 --monthly-expenses 65000 --revenue-growth-pct 5
 
-When the situation earns a fuller artifact, look for these parts:
+# Check contribution margin, break-even volume, CAC payback, and LTV:CAC
+python -B scripts/kpi_engine.py unit-economics \
+  --price 99 --variable-cost 19 --fixed-monthly-cost 12000 --cac 320 --monthly-churn-pct 4
+```
 
-| Part | What it should tell you |
+Add `--json` to any subcommand for structured output. In chat-only hosts without shell access, Impactful Tom shows the exact formulas and labels estimates provisional.
+
+## How the sparring loop works
+
+1. **Locate the governing decision and founder stage.**
+2. **Expose the binding constraint** across eight levels: controllable, incentive, behavioral, evidentiary, resource, coordination, mission-market, or systemic.
+3. **Follow the incentives:** map what people predictably do, what the current scorecard pays them for, and the smallest redesign that flips the behavior.
+4. **Apply the right Bilyeu lens:** Physics of Progress (only when the admission gate holds), leveraging human behavior, learner identity and failure as data, mission vs. vehicle, Barely Viable Prototypes, community-as-R&D sensor, or soil leadership.
+5. **Lock a falsifiable KPI move:** one owner, one target KPI & baseline, a predeclared **Continue / Pivot / Kill** threshold, a review clock, and a **guardrail KPI**.
+
+## Reading a Founder Move artifact
+
+When a decision earns a portable brief (`assets/founder-move.template.md`), look for these fields:
+
+| Part | What it tells you |
 | --- | --- |
-| Constraint | What is currently binding, at the level that changes the response |
-| Evidence posture | What you reported, what is supported, and what remains provisional |
-| Move | The smallest action that can change this decision |
-| Owner | Who is responsible for the move |
-| Threshold | The observable signal that matters for this move |
-| Review horizon | When to examine the signal |
-| Interpretation | What a pass, miss, or unclear result means next |
+| Binding constraint & Bilyeu lens | Which single bottleneck governs now and what mechanism keeps it alive |
+| Governing KPI & Guardrail KPI | The metric the move must shift, and the metric that must not break |
+| Evidence posture | What is **Reported**, **Observed**, or **Inferred**, and whether the call is supported, provisional, or unresolved |
+| Physics-of-Progress move | One concrete hypothesis, owner, smallest test, and review horizon |
+| Continue / Pivot / Kill rules | What hitting, missing, or getting an ambiguous signal commits you to before hope edits the scoreboard |
 
-Ask for a correction if it treats an inference as a fact, uses the wrong denominator or time period, or confuses a downstream growth goal with the signal a diagnostic action can actually produce.
+## Correcting an inference
 
-## Example: a plateau hidden by shipping
+Push back directly whenever a premise is wrong: *"We are optimizing for cash preservation, not top-line growth—rerun the constraint map and runway sensitivity."* Impactful Tom keeps reported facts, observed outputs, and working inferences separate so revisions stay clean.
 
-Suppose a team ships new features every week while customer retention is flat. The obvious story is "we need more features." The useful question is whether shipping is the behavior being rewarded while retention evidence is ignored.
-
-A decision-grade move might be: give one named owner a short set of customer conversations and retention-cohort review, decide in advance what finding would pause a feature bet, and review the evidence at the end of that horizon. The exact number, customer segment, and threshold must fit the business facts you provide; this is an illustration, not a default metric.
-
-## If the response is wrong
-
-Correct it directly: "You inferred that we are optimizing for growth. We are optimizing for cash preservation. Re-run the constraint diagnosis with that fact." The skill is designed to keep user statements, observed evidence, and inference distinct.
-
-For installation and host recovery, see [Install, update, and uninstall]({{ '/install/' | relative_url }}). For state, privacy, authority, and safety limits, see [Privacy and decision boundaries]({{ '/boundaries/' | relative_url }}).
+Next: [Install, update, and uninstall]({{ '/install/' | relative_url }}) · [Privacy and decision boundaries]({{ '/boundaries/' | relative_url }}).
